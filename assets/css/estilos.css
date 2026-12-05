@@ -1131,3 +1131,20 @@ dialog.detalle::backdrop {
   .resultado-punto__texto { flex: 1 1 100%; order: 2; }
   .resultado-punto .boton { order: 3; }
 }
+
+
+.check a {
+  color: var(--amarillo);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.check a:hover { color: #fff; }
+
+.resultado-punto__dir {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--azul-oscuro);
+  margin-top: 3px;
+}

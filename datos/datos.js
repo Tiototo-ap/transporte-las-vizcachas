@@ -71,6 +71,9 @@ window.DATOS = {
     { id: "haciendaconquistadores", nombre: "Hacienda Los Conquistadores", area: "norte", lat: -33.59734, lng: -70.54897 },
     { id: "troncallastorres", nombre: "Troncal Las Torres", area: "norte", lat: -33.59329, lng: -70.53944 },
 
+    { id: "oviedo", nombre: "Cardenal Oviedo", area: "norte", lat: -33.59759, lng: -70.55073 },
+    { id: "mexicopalomo", nombre: "Av. México con Maestro Palomo", area: "norte", lat: -33.58250, lng: -70.56920 },
+    { id: "tobalaba", nombre: "Troncal Las Torres con Tobalaba", area: "norte", lat: -33.59300, lng: -70.55550 },
     /* --- Norponiente --- */
     { id: "primavera", nombre: "La Primavera", area: "norponiente", lat: -33.59288, lng: -70.59065 },
     { id: "ciudaddelsol", nombre: "Ciudad del Sol", area: "norponiente", lat: -33.59600, lng: -70.58954 },
@@ -82,6 +85,7 @@ window.DATOS = {
     { id: "germanebbinghaus", nombre: "Germán Ebbinghaus", area: "centro", lat: -33.61628, lng: -70.56800 },
 
     /* --- Oriente --- */
+    { id: "losnaranjos", nombre: "Los Naranjos", area: "oriente", lat: -33.60733, lng: -70.51615 },
     { id: "jardinesdevizcachas", nombre: "Jardines de Vizcachas", area: "oriente", lat: -33.60019, lng: -70.51870 },
     { id: "lasvizcachas", nombre: "Las Vizcachas", area: "oriente", lat: -33.59700, lng: -70.52300 },
     { id: "casasviejas", nombre: "Casas Viejas", area: "oriente", lat: -33.60822, lng: -70.53220 },
@@ -134,7 +138,7 @@ window.DATOS = {
       color: "#E23D47",
       telefono: "+56 9 5220 4174",
       whatsapp: "56952204174",
-      paradas: ["germanebbinghaus", "lomasdeeyzaguirre", "brisasdelmaipo", "casasviejas"]
+      paradas: ["germanebbinghaus", "lomasdeeyzaguirre", "brisasdelmaipo", "casasviejas", "losnaranjos"]
     },
     {
       numero: 9,
@@ -152,6 +156,7 @@ window.DATOS = {
       nombre: "Tío Diego",
       foto: "assets/img/tios/diego.jpg",
       color: "#6A4FA3",
+      zona: "corredor",
       telefono: "+56 9 7137 4894",
       whatsapp: "56971374894",
       paradas: ["sjmaipo", "lagunillas", "lavictoria", "guayacan", "elmanzano", "elcanelo", "lasvertientes", "laobra", "lasvizcachas"]
@@ -204,7 +209,7 @@ window.DATOS = {
       color: "#8D6E63",
       telefono: "+56 9 8614 3500",
       whatsapp: "56986143500",
-      paradas: []
+      paradas: ["brisasdelmaipo", "lomasdeeyzaguirre", "troncallastorres", "oviedo", "casasviejas", "sancarlos"]
     },
     {
       numero: 3,
@@ -214,7 +219,7 @@ window.DATOS = {
       color: "#00897B",
       telefono: "+56 9 3541 4708",
       whatsapp: "56935414708",
-      paradas: []
+      paradas: ["plazaviva", "troncalsanfrancisco", "haciendaconquistadores", "elpenon", "mexicopalomo", "tobalaba"]
     },
     {
       numero: 5,

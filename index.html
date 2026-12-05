@@ -12,7 +12,7 @@
 <meta property="og:locale" content="es_CL">
 <link rel="icon" href="assets/img/favicon.png" type="image/png">
 <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="assets/css/estilos.css?v=6">
+<link rel="stylesheet" href="assets/css/estilos.css?v=7">
 </head>
 <body>
 <a class="saltar" href="#lista">Saltar a la lista de transportistas</a>
@@ -41,14 +41,15 @@
       <p class="eyebrow">Chilean Eagles College · Sede Las Vizcachas</p>
       <h1>¿Quién lleva a <em>tu hijo</em> al colegio?</h1>
       <p class="portada__baja">
-        12 transportistas escolares de Puente Alto y el Cajón del Maipo. Escribe tu
-        calle o sector, mira la ruta de cada uno y contáctalo directo por WhatsApp.
+        12 transportistas escolares de Puente Alto, La Florida, San José de Maipo y
+        La Pintana. Escribe tu dirección o toca el mapa: te mostramos qué tíos pasan
+        por ahí y cómo contactarlos.
       </p>
 
       <div class="cifras" aria-hidden="true">
         <div class="cifra"><strong>12</strong><span>transportistas</span></div>
-        <div class="cifra"><strong id="cifra-paradas">35</strong><span>paradas</span></div>
-        <div class="cifra"><strong>2</strong><span>comunas</span></div>
+        <div class="cifra"><strong id="cifra-paradas">39</strong><span>paradas</span></div>
+        <div class="cifra"><strong>4</strong><span>comunas</span></div>
       </div>
 
       <form class="buscador" role="search" onsubmit="return false">
@@ -56,13 +57,11 @@
           <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
           <path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
         </svg>
-        <label class="sr-only" for="busqueda">Buscar por calle o sector</label>
+        <label class="sr-only" for="busqueda">Buscar una dirección en el mapa</label>
         <input id="busqueda" type="search" autocomplete="off" spellcheck="false"
-               placeholder="Tu calle o sector: Las Nieves, Casas Viejas, El Manzano…">
+               placeholder="Escribe tu dirección: Av. México 1234, Casas Viejas…">
         <button class="buscador__limpiar" type="button" id="limpiar" hidden>Limpiar</button>
       </form>
-
-      <div class="chips" id="chips" role="group" aria-label="Filtrar por sector"></div>
     </div>
   </section>
 
@@ -71,21 +70,14 @@
     <div class="mapa-encabezado">
       <div>
         <h2 id="titulo-mapa">¿Pasa por tu casa?</h2>
-        <p class="mapa-nota" id="mapa-nota">Toca el mapa donde está tu casa y te mostramos cuántos tíos pasan por ahí. Cada área de color es la zona de trabajo de uno.</p>
+        <p class="mapa-nota" id="mapa-nota">Toca el mapa o escribe una dirección para ver qué tíos pasan por ahí. Cada zona de color es el recorrido de un tío.</p>
       </div>
       <div class="mapa-acciones">
-        <button class="boton boton--mini boton--marcar" id="btn-marcar" type="button">Marcar mi casa</button>
-        <button class="boton boton--mini" id="btn-ubicacion" type="button">Usar mi ubicación</button>
         <button class="boton boton--mini" id="btn-todas" type="button">Ver todas las paradas</button>
       </div>
     </div>
     <div class="mapa-marco" id="mapa-marco">
       <div id="mapa" class="mapa" role="application" aria-label="Mapa de zonas de trabajo en Puente Alto"></div>
-      <div class="mapa-aviso" id="mapa-aviso" hidden>
-        <span aria-hidden="true">👆</span>
-        <span class="mapa-aviso__texto">Toca en el mapa dónde está tu casa</span>
-        <button class="boton boton--mini" type="button" id="cancelar-marca">Cancelar</button>
-      </div>
       <p class="error-js" id="error-js" hidden></p>
     </div>
 
@@ -93,9 +85,10 @@
       <span class="resultado-punto__icono" aria-hidden="true">📍</span>
       <div class="resultado-punto__texto">
         <p class="resultado-punto__titulo" id="resultado-titulo">—</p>
+        <p class="resultado-punto__dir" id="resultado-dir" hidden></p>
         <p class="resultado-punto__detalle" id="resultado-detalle">—</p>
       </div>
-      <button class="boton boton--mini" type="button" id="quitar-punto">Quitar punto</button>
+      <button class="boton boton--mini" type="button" id="quitar-punto">Quitar</button>
     </div>
   </section>
 
@@ -129,7 +122,10 @@
       <div class="checks">
         <div class="check">
           <span class="check__num">1</span>
-          <p><strong>Patente y RENASTRE.</strong> Pide la patente y revísala en fiscalización.cl.</p>
+          <p><strong>Patente y RENASTRE.</strong> Revísala en el
+            <a href="https://apps.mtt.cl/consultaweb/" target="_blank" rel="noopener">registro del MTT</a>
+            y las infracciones en
+            <a href="https://rrvv.fiscalizacion.cl/MTTVIAS_INFRACCIONES/" target="_blank" rel="noopener">Fiscalización</a>.</p>
         </div>
         <div class="check">
           <span class="check__num">2</span>
@@ -214,9 +210,9 @@
 </dialog>
 
 <script src="assets/vendor/leaflet/leaflet.js"></script>
-<script src="datos/datos.js?v=6"></script>
-<script src="assets/js/qrcode.js?v=6"></script>
-<script src="assets/js/qr.js?v=6"></script>
-<script src="assets/js/app.js?v=6"></script>
+<script src="datos/datos.js?v=7"></script>
+<script src="assets/js/qrcode.js?v=7"></script>
+<script src="assets/js/qr.js?v=7"></script>
+<script src="assets/js/app.js?v=7"></script>
 </body>
 </html>

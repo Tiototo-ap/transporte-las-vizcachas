@@ -24,18 +24,17 @@ el computador encendido. Se publican gratis en internet.
 
 ### Qué hace
 
-- **Buscar tocando el mapa.** El apoderado marca su casa en el mapa (o usa el
-  botón "Usar mi ubicación") y el sitio le dice **cuántos tíos pasan por ese
-  punto**, ordenados por cercanía.
-- **Corredor de trabajo delimitado.** Cada tío tiene una franja de color de
-  450 m a cada lado de su ruta; al elegirlo se aísla su corredor y se marcan
-  sus paradas numeradas.
-- **Buscador por calle o sector.** Escribiendo "Las Nieves", "Guayacán" o
-  "Casas Viejas" se filtran las fichas.
+- **Buscar en el mapa.** El apoderado toca el mapa o escribe una dirección
+  ("Av. México 1234", "Casas Viejas"): el sitio la ubica en el mapa y le dice
+  **cuántos tíos pasan por ahí**, ordenados por cercanía.
+- **Zonas de trabajo.** Cada tío tiene su zona dibujada con su color, como un
+  área amplia alrededor de sus paradas. La excepción es el Tío Diego, que
+  recorre todo el Cajón del Maipo y se dibuja como un corredor siguiendo la ruta.
 - **Ficha con foto, número, teléfono y ruta completa.** WhatsApp directo con
   mensaje ya escrito, y el número visible para llamar.
-- **Filtros por zona**: Norte, Norponiente, Centro, Oriente y Cajón del Maipo.
 - **Afiche con QR** para el portón del colegio o el grupo de WhatsApp.
+
+Cubre cuatro comunas: Puente Alto, La Florida, San José de Maipo y La Pintana.
 
 Los transportistas están **numerados del 1 al 12** y el sitio los muestra en
 ese orden.
@@ -164,7 +163,7 @@ Reemplazar el archivo en `assets/img/tios/` manteniendo el nombre
 
 ## 7. Pendientes
 
-- [ ] Rutas de la Tía Anita y la Tía Nilsa.
+- [ ] Confirmar "Av. El Cerro" (ruta de la Tía Anita): no lo encontramos en el mapa.
 - [ ] Confirmar "La Victoria" en el Cajón del Maipo (coordenada aproximada).
 - [ ] Revisar con cada tío que su ruta esté completa.
 - [ ] Probar el QR impreso con dos teléfonos.
@@ -176,4 +175,6 @@ Reemplazar el archivo en `assets/img/tios/` manteniendo el nombre
 - Mapa: [Leaflet](https://leafletjs.com) 1.9.4.
 - Calles: [OpenStreetMap](https://www.openstreetmap.org/copyright).
 - QR: [qrcode.js](https://github.com/davidshimjs/qrcodejs) (MIT).
+- Búsqueda de direcciones: [Photon](https://photon.komoot.io) y
+  [Nominatim](https://nominatim.org) (OpenStreetMap).
 - Tipografía: la del sistema.
