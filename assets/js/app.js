@@ -82,69 +82,51 @@
     return '';
   }
 
-  /* ---------------- geometría: área de trabajo de cada tío ---------------- */
+  /* ---------------- geometría: corredor de trabajo de cada tío ---------------- */
 
-  var cacheCobertura = {};
+  var RADIO_CORREDOR = 450; /* metros a cada lado de la ruta */
 
-  function puntosDelCirculo(l, cuantos) {
-    var pts = [];
-    var dLat = l.radio / 111320;
-    var dLng = l.radio / (111320 * Math.cos(l.lat * Math.PI / 180));
-    for (var i = 0; i < cuantos; i++) {
-      var a = (i / cuantos) * Math.PI * 2;
-      pts.push([l.lat + dLat * Math.sin(a), l.lng + dLng * Math.cos(a)]);
-    }
-    return pts;
+  function puntosDeRuta(t) {
+    return t.paradas.map(function (id) { return lugares[id]; }).filter(Boolean);
   }
 
-  /* Casco convexo (Andrew monotone chain) sobre [lat, lng]. */
-  function cascoConvexo(puntos) {
-    if (puntos.length < 3) return puntos.slice();
-    var pts = puntos.slice().sort(function (a, b) {
-      return a[1] === b[1] ? a[0] - b[0] : a[1] - b[1];
-    });
-
-    function cross(o, a, b) {
-      return (a[1] - o[1]) * (b[0] - o[0]) - (a[0] - o[0]) * (b[1] - o[1]);
-    }
-
-    var bajo = [];
-    for (var i = 0; i < pts.length; i++) {
-      while (bajo.length >= 2 && cross(bajo[bajo.length - 2], bajo[bajo.length - 1], pts[i]) <= 0) bajo.pop();
-      bajo.push(pts[i]);
-    }
-    var alto = [];
-    for (var j = pts.length - 1; j >= 0; j--) {
-      while (alto.length >= 2 && cross(alto[alto.length - 2], alto[alto.length - 1], pts[j]) <= 0) alto.pop();
-      alto.push(pts[j]);
-    }
-    bajo.pop();
-    alto.pop();
-    return bajo.concat(alto);
+  /* Distancia en metros de un punto a un segmento (aproximación plana local). */
+  function distanciaASegmento(p, a, b) {
+    var mLat = 111320;
+    var mLng = 111320 * Math.cos(((a.lat + b.lat) / 2) * Math.PI / 180);
+    var bx = (b.lng - a.lng) * mLng;
+    var by = (b.lat - a.lat) * mLat;
+    var px = (p.lng - a.lng) * mLng;
+    var py = (p.lat - a.lat) * mLat;
+    var largo2 = bx * bx + by * by;
+    var t = largo2 ? (px * bx + py * by) / largo2 : 0;
+    if (t < 0) t = 0;
+    if (t > 1) t = 1;
+    var cx = t * bx;
+    var cy = t * by;
+    return Math.sqrt((px - cx) * (px - cx) + (py - cy) * (py - cy));
   }
 
-  function cobertura(t) {
-    if (cacheCobertura[t.id]) return cacheCobertura[t.id];
-    var puntos = [];
-    t.paradas.forEach(function (id) {
-      var l = lugares[id];
-      if (!l) return;
-      puntos = puntos.concat(puntosDelCirculo(l, 14));
-    });
-    var poli = puntos.length ? cascoConvexo(puntos) : [];
-    cacheCobertura[t.id] = poli;
-    return poli;
+  function distanciaARuta(t, punto) {
+    var pts = puntosDeRuta(t);
+    if (!pts.length) return Infinity;
+    if (pts.length === 1) return distanciaM(punto, { lat: pts[0].lat, lng: pts[0].lng });
+    var menor = Infinity;
+    for (var i = 0; i < pts.length - 1; i++) {
+      var d = distanciaASegmento(punto, pts[i], pts[i + 1]);
+      if (d < menor) menor = d;
+    }
+    return menor;
   }
 
-  function dentroDe(p, poli) {
-    var x = p.lng, y = p.lat, dentro = false;
-    for (var i = 0, j = poli.length - 1; i < poli.length; j = i++) {
-      var xi = poli[i][1], yi = poli[i][0];
-      var xj = poli[j][1], yj = poli[j][0];
-      var cruza = ((yi > y) !== (yj > y)) && (x < ((xj - xi) * (y - yi)) / (yj - yi) + xi);
-      if (cruza) dentro = !dentro;
-    }
-    return dentro;
+  function cubre(t, punto) {
+    return distanciaARuta(t, punto) <= RADIO_CORREDOR;
+  }
+
+  /* Ancho del corredor en píxeles según el zoom. */
+  function pesoCorredor(lat) {
+    var mpp = 156543.03392 * Math.cos(lat * Math.PI / 180) / Math.pow(2, mapa.getZoom());
+    return Math.max(6, (2 * RADIO_CORREDOR) / mpp);
   }
 
   function distanciaM(a, b) {
@@ -254,29 +236,30 @@
     resaltadas = resaltadas || [];
 
     equipo.forEach(function (t) {
-      var poli = cobertura(t);
-      if (!poli.length) return;
+      var pts = puntosDeRuta(t);
+      if (pts.length < 2) return;
 
-      if (modo === 'todas') {
-        L.polygon(poli, {
-          color: t.color,
-          weight: 2.5,
-          opacity: 0.85,
-          fillColor: t.color,
-          fillOpacity: 0.18,
-          interactive: false
-        }).addTo(capaCobertura);
-        return;
-      }
+      var mostrar = modo === 'todas' || resaltadas.indexOf(t.id) !== -1;
+      if (!mostrar) return;
 
-      if (resaltadas.indexOf(t.id) === -1) return;
+      var linea = pts.map(function (l) { return [l.lat, l.lng]; });
+      var destacado = modo !== 'todas';
 
-      L.polygon(poli, {
+      L.polyline(linea, {
         color: t.color,
-        weight: 3,
-        opacity: 0.95,
-        fillColor: t.color,
-        fillOpacity: 0.22,
+        weight: pesoCorredor(pts[0].lat),
+        opacity: destacado ? 0.3 : 0.16,
+        lineCap: 'round',
+        lineJoin: 'round',
+        interactive: false
+      }).addTo(capaCobertura);
+
+      L.polyline(linea, {
+        color: t.color,
+        weight: destacado ? 2.5 : 1.5,
+        opacity: destacado ? 0.95 : 0.55,
+        lineCap: 'round',
+        lineJoin: 'round',
         interactive: false
       }).addTo(capaCobertura);
     });
@@ -285,19 +268,7 @@
   function dibujarRuta(t) {
     capaRuta.clearLayers();
 
-    var puntos = t.paradas.map(function (id) { return lugares[id]; }).filter(Boolean);
-
-    puntos.forEach(function (l, i) {
-      L.circle([l.lat, l.lng], {
-        radius: l.radio,
-        color: t.color,
-        weight: 1,
-        opacity: 0.35,
-        fillColor: t.color,
-        fillOpacity: 0.1,
-        interactive: false
-      }).addTo(capaRuta);
-
+    puntosDeRuta(t).forEach(function (l, i) {
       L.marker([l.lat, l.lng], {
         icon: L.divIcon({
           className: 'pin-lienzo',
@@ -309,16 +280,6 @@
         alt: l.nombre
       }).addTo(capaRuta).bindTooltip(l.nombre, { direction: 'top', className: 'etiqueta-mapa', offset: [0, -12] });
     });
-
-    if (puntos.length > 1) {
-      L.polyline(puntos.map(function (l) { return [l.lat, l.lng]; }), {
-        color: t.color,
-        weight: 3,
-        opacity: 0.8,
-        dashArray: '7 7',
-        interactive: false
-      }).addTo(capaRuta);
-    }
   }
 
   function verRuta(id) {
@@ -334,7 +295,7 @@
     if (t.paradas.length) {
       var b = limitesDe(t.paradas);
       if (b) mapa.fitBounds(b, { padding: [50, 50], maxZoom: 14 });
-      nota('Área de ' + t.nombre + ': ' + nombresDe(t).length + ' paradas. Toca los números para ver cada una.');
+      nota('Corredor de ' + t.nombre + ': ' + nombresDe(t).length + ' paradas. Toca los números para ver cada una.');
     } else {
       mapa.fitBounds(limitesDe(idsPuenteAlto()), { padding: [40, 40] });
       nota(t.nombre + ' todavía no tiene la ruta cargada. Escríbele por WhatsApp para consultar.');
@@ -350,7 +311,7 @@
     capaRuta.clearLayers();
     pintarCoberturas('todas');
     mapa.fitBounds(limitesDe(idsPuenteAlto()), { padding: [40, 40] });
-    nota('Cada área de color es la zona de trabajo de un tío. Toca el mapa donde está tu casa.');
+    nota('Cada franja de color es el corredor de un tío. Toca el mapa donde está tu casa.');
   }
 
   /* ---------------- búsqueda tocando el mapa ---------------- */
@@ -362,8 +323,7 @@
     capaRuta.clearLayers();
 
     estado.coincidencias = equipo.filter(function (t) {
-      var poli = cobertura(t);
-      return poli.length && dentroDe(estado.punto, poli);
+      return t.paradas.length && cubre(t, estado.punto);
     }).map(function (t) {
       return { id: t.id, d: distanciaAParada(t, estado.punto) };
     }).sort(function (a, b) {
@@ -470,6 +430,13 @@
   mapa.on('click', function (e) {
     analizarPunto(e.latlng);
     if (modoMarcar) desactivarMarcar();
+  });
+
+  /* El corredor se mide en metros: al cambiar el zoom hay que redibujarlo. */
+  mapa.on('zoomend', function () {
+    if (estado.punto) pintarCoberturas('punto', estado.coincidencias);
+    else if (estado.driver) pintarCoberturas('driver', [estado.driver]);
+    else pintarCoberturas('todas');
   });
 
   /* ---------------- tarjetas ---------------- */
@@ -654,7 +621,7 @@
       nota(areaNombre(area) + ': ' + D.lugares.filter(function (l) { return l.area === area; }).length + ' paradas.');
     } else {
       mapa.fitBounds(limitesDe(idsPuenteAlto()), { padding: [40, 40] });
-      nota('Cada área de color es la zona de trabajo de un tío. Toca el mapa donde está tu casa.');
+      nota('Cada franja de color es el corredor de un tío. Toca el mapa donde está tu casa.');
     }
 
     pintarCoberturas('todas');

@@ -27,8 +27,9 @@ el computador encendido. Se publican gratis en internet.
 - **Buscar tocando el mapa.** El apoderado marca su casa en el mapa (o usa el
   botón "Usar mi ubicación") y el sitio le dice **cuántos tíos pasan por ese
   punto**, ordenados por cercanía.
-- **Áreas de trabajo delimitadas.** Cada tío tiene su zona dibujada con un
-  color y un borde; al elegirlo se aísla su área y se marcan sus paradas.
+- **Corredor de trabajo delimitado.** Cada tío tiene una franja de color de
+  450 m a cada lado de su ruta; al elegirlo se aísla su corredor y se marcan
+  sus paradas numeradas.
 - **Buscador por calle o sector.** Escribiendo "Las Nieves", "Guayacán" o
   "Casas Viejas" se filtran las fichas.
 - **Ficha con foto, número, teléfono y ruta completa.** WhatsApp directo con
@@ -112,11 +113,10 @@ Las paradas están en `lugares`:
 
 ```js
 { id: "lasnieves", nombre: "Las Nieves", area: "norte",
-  lat: -33.57576, lng: -70.56005, radio: 700 },
+  lat: -33.57576, lng: -70.56005 },
 ```
 
 - `id`: nombre corto sin espacios (sirve para referenciarla).
-- `radio`: en metros, cuánto abarca esa parada en el mapa.
 - Para obtener coordenadas: clic derecho en Google Maps sobre el punto →
   "¿Qué hay aquí?" → copiar los dos números (el primero es la latitud).
 
@@ -137,8 +137,8 @@ Las paradas están en `lugares`:
 
 - `numero`: el orden en que aparece (1 al 12).
 - `paradas`: en orden, los ids de la lista de `lugares`.
-- El **área de color** se calcula sola: es el contorno que envuelve todas sus
-  paradas según el `radio` de cada una.
+- El **corredor de color** se calcula solo: una franja de 450 m a cada lado
+  de la línea que une sus paradas, en el orden de la lista.
 - `whatsapp`: número completo sin "+" ni espacios.
 - Si no hay teléfono todavía, dejar `telefono: ""` y `whatsapp: ""`: la tarjeta
   muestra "Teléfono por confirmar".

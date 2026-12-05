@@ -52,53 +52,52 @@ window.DATOS = {
 
   /* ------------------------------------------------------------------
      LUGARES  ·  paradas y sectores reales sobre el mapa
-     "radio" está en metros: cuánto abarca esa parada.
      ------------------------------------------------------------------ */
   lugares: [
     /* --- Norte --- */
-    { id: "sanjosedelaestrella", nombre: "San José de la Estrella", area: "norte", lat: -33.55382, lng: -70.58656, radio: 600 },
-    { id: "diegoportales", nombre: "Diego Portales", area: "norte", lat: -33.55871, lng: -70.55384, radio: 450 },
-    { id: "ciudaddeleste", nombre: "Ciudad del Este", area: "norte", lat: -33.56416, lng: -70.54883, radio: 700 },
-    { id: "lostoros", nombre: "Los Toros", area: "norte", lat: -33.56700, lng: -70.56600, radio: 600 },
-    { id: "lasnieves", nombre: "Las Nieves", area: "norte", lat: -33.57576, lng: -70.56005, radio: 700 },
-    { id: "elpenon", nombre: "El Peñón / Pie Andino", area: "norte", lat: -33.57533, lng: -70.53502, radio: 800 },
-    { id: "ramonvenegas", nombre: "Ramón Venegas", area: "norte", lat: -33.58350, lng: -70.55550, radio: 450 },
-    { id: "parquesanfrancisco", nombre: "Parque San Francisco", area: "norte", lat: -33.58518, lng: -70.56755, radio: 600 },
-    { id: "troncalsanfrancisco", nombre: "Troncal San Francisco", area: "norte", lat: -33.58337, lng: -70.56634, radio: 400 },
-    { id: "mexico", nombre: "Av. México", area: "norte", lat: -33.58500, lng: -70.56200, radio: 500 },
-    { id: "haciendaelpenon", nombre: "Hacienda El Peñón", area: "norte", lat: -33.58792, lng: -70.50960, radio: 800 },
-    { id: "pasoalto", nombre: "Paso Alto", area: "norte", lat: -33.58924, lng: -70.53761, radio: 500 },
-    { id: "plazaviva", nombre: "Plaza Viva", area: "norte", lat: -33.59259, lng: -70.55017, radio: 600 },
-    { id: "haciendaconquistadores", nombre: "Hacienda Los Conquistadores", area: "norte", lat: -33.59734, lng: -70.54897, radio: 500 },
-    { id: "troncallastorres", nombre: "Troncal Las Torres", area: "norte", lat: -33.59329, lng: -70.53944, radio: 500 },
+    { id: "sanjosedelaestrella", nombre: "San José de la Estrella", area: "norte", lat: -33.55382, lng: -70.58656 },
+    { id: "diegoportales", nombre: "Diego Portales", area: "norte", lat: -33.55871, lng: -70.55384 },
+    { id: "ciudaddeleste", nombre: "Ciudad del Este", area: "norte", lat: -33.56416, lng: -70.54883 },
+    { id: "lostoros", nombre: "Los Toros", area: "norte", lat: -33.56700, lng: -70.56600 },
+    { id: "lasnieves", nombre: "Las Nieves", area: "norte", lat: -33.57576, lng: -70.56005 },
+    { id: "elpenon", nombre: "El Peñón / Pie Andino", area: "norte", lat: -33.57533, lng: -70.53502 },
+    { id: "ramonvenegas", nombre: "Ramón Venegas", area: "norte", lat: -33.58350, lng: -70.55550 },
+    { id: "parquesanfrancisco", nombre: "Parque San Francisco", area: "norte", lat: -33.58518, lng: -70.56755 },
+    { id: "troncalsanfrancisco", nombre: "Troncal San Francisco", area: "norte", lat: -33.58337, lng: -70.56634 },
+    { id: "mexico", nombre: "Av. México", area: "norte", lat: -33.58500, lng: -70.56200 },
+    { id: "haciendaelpenon", nombre: "Hacienda El Peñón", area: "norte", lat: -33.58792, lng: -70.50960 },
+    { id: "pasoalto", nombre: "Paso Alto", area: "norte", lat: -33.58924, lng: -70.53761 },
+    { id: "plazaviva", nombre: "Plaza Viva", area: "norte", lat: -33.59259, lng: -70.55017 },
+    { id: "haciendaconquistadores", nombre: "Hacienda Los Conquistadores", area: "norte", lat: -33.59734, lng: -70.54897 },
+    { id: "troncallastorres", nombre: "Troncal Las Torres", area: "norte", lat: -33.59329, lng: -70.53944 },
 
     /* --- Norponiente --- */
-    { id: "primavera", nombre: "La Primavera", area: "norponiente", lat: -33.59288, lng: -70.59065, radio: 500 },
-    { id: "ciudaddelsol", nombre: "Ciudad del Sol", area: "norponiente", lat: -33.59600, lng: -70.58954, radio: 700 },
+    { id: "primavera", nombre: "La Primavera", area: "norponiente", lat: -33.59288, lng: -70.59065 },
+    { id: "ciudaddelsol", nombre: "Ciudad del Sol", area: "norponiente", lat: -33.59600, lng: -70.58954 },
 
     /* --- Centro --- */
-    { id: "parquesancarlos", nombre: "Parque San Carlos", area: "centro", lat: -33.59600, lng: -70.58300, radio: 500 },
-    { id: "sancarlos", nombre: "San Carlos", area: "centro", lat: -33.59855, lng: -70.58163, radio: 600 },
-    { id: "centro", nombre: "Centro de Puente Alto", area: "centro", lat: -33.60952, lng: -70.57584, radio: 800 },
-    { id: "germanebbinghaus", nombre: "Germán Ebbinghaus", area: "centro", lat: -33.61628, lng: -70.56800, radio: 500 },
+    { id: "parquesancarlos", nombre: "Parque San Carlos", area: "centro", lat: -33.59600, lng: -70.58300 },
+    { id: "sancarlos", nombre: "San Carlos", area: "centro", lat: -33.59855, lng: -70.58163 },
+    { id: "centro", nombre: "Centro de Puente Alto", area: "centro", lat: -33.60952, lng: -70.57584 },
+    { id: "germanebbinghaus", nombre: "Germán Ebbinghaus", area: "centro", lat: -33.61628, lng: -70.56800 },
 
     /* --- Oriente --- */
-    { id: "jardinesdevizcachas", nombre: "Jardines de Vizcachas", area: "oriente", lat: -33.60019, lng: -70.51870, radio: 500 },
-    { id: "lasvizcachas", nombre: "Las Vizcachas", area: "oriente", lat: -33.59700, lng: -70.52300, radio: 700 },
-    { id: "casasviejas", nombre: "Casas Viejas", area: "oriente", lat: -33.60822, lng: -70.53220, radio: 700 },
-    { id: "brisasdelmaipo", nombre: "Brisas del Maipo", area: "oriente", lat: -33.60571, lng: -70.54111, radio: 500 },
-    { id: "lomasdelmaipo", nombre: "Lomas del Maipo", area: "oriente", lat: -33.60632, lng: -70.53907, radio: 500 },
-    { id: "lomasdeeyzaguirre", nombre: "Lomas de Eyzaguirre", area: "oriente", lat: -33.61264, lng: -70.54075, radio: 500 },
+    { id: "jardinesdevizcachas", nombre: "Jardines de Vizcachas", area: "oriente", lat: -33.60019, lng: -70.51870 },
+    { id: "lasvizcachas", nombre: "Las Vizcachas", area: "oriente", lat: -33.59700, lng: -70.52300 },
+    { id: "casasviejas", nombre: "Casas Viejas", area: "oriente", lat: -33.60822, lng: -70.53220 },
+    { id: "brisasdelmaipo", nombre: "Brisas del Maipo", area: "oriente", lat: -33.60571, lng: -70.54111 },
+    { id: "lomasdelmaipo", nombre: "Lomas del Maipo", area: "oriente", lat: -33.60632, lng: -70.53907 },
+    { id: "lomasdeeyzaguirre", nombre: "Lomas de Eyzaguirre", area: "oriente", lat: -33.61264, lng: -70.54075 },
 
     /* --- Cajón del Maipo --- */
-    { id: "laobra", nombre: "La Obra", area: "cajon", lat: -33.59150, lng: -70.48476, radio: 600 },
-    { id: "lasvertientes", nombre: "Las Vertientes", area: "cajon", lat: -33.58814, lng: -70.46268, radio: 600 },
-    { id: "elcanelo", nombre: "El Canelo", area: "cajon", lat: -33.57795, lng: -70.45366, radio: 600 },
-    { id: "elmanzano", nombre: "El Manzano", area: "cajon", lat: -33.58426, lng: -70.39608, radio: 600 },
-    { id: "lavictoria", nombre: "La Victoria", area: "cajon", lat: -33.63200, lng: -70.37000, radio: 500 },
-    { id: "sjmaipo", nombre: "San José de Maipo", area: "cajon", lat: -33.64040, lng: -70.35278, radio: 900 },
-    { id: "guayacan", nombre: "Guayacán", area: "cajon", lat: -33.61841, lng: -70.34846, radio: 600 },
-    { id: "lagunillas", nombre: "Camino Lagunillas", area: "cajon", lat: -33.62924, lng: -70.31134, radio: 800 }
+    { id: "laobra", nombre: "La Obra", area: "cajon", lat: -33.59150, lng: -70.48476 },
+    { id: "lasvertientes", nombre: "Las Vertientes", area: "cajon", lat: -33.58814, lng: -70.46268 },
+    { id: "elcanelo", nombre: "El Canelo", area: "cajon", lat: -33.57795, lng: -70.45366 },
+    { id: "elmanzano", nombre: "El Manzano", area: "cajon", lat: -33.58426, lng: -70.39608 },
+    { id: "lavictoria", nombre: "La Victoria", area: "cajon", lat: -33.63200, lng: -70.37000 },
+    { id: "sjmaipo", nombre: "San José de Maipo", area: "cajon", lat: -33.64040, lng: -70.35278 },
+    { id: "guayacan", nombre: "Guayacán", area: "cajon", lat: -33.61841, lng: -70.34846 },
+    { id: "lagunillas", nombre: "Camino Lagunillas", area: "cajon", lat: -33.62924, lng: -70.31134 }
   ],
 
   /* ------------------------------------------------------------------
