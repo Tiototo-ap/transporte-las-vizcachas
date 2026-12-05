@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transporte escolar · CEC Las Vizcachas</title>
+<meta name="description" content="Rutas y zonas de los 12 transportistas escolares del Colegio Chilean Eagles College Las Vizcachas, Puente Alto. Busca tu calle y contacta directo por WhatsApp.">
+<meta name="theme-color" content="#0d69b0">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Transporte escolar · CEC Las Vizcachas">
+<meta property="og:description" content="12 transportistas de Puente Alto. Mira la zona que cubre cada uno y contáctalo directo.">
+<meta property="og:locale" content="es_CL">
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="assets/css/estilos.css">
+</head>
+<body>
+<a class="saltar" href="#lista">Saltar a la lista de transportistas</a>
+
+<header class="cabecera">
+  <div class="contenedor cabecera__fila">
+    <div class="marca">
+      <img class="marca__logo" src="assets/img/logo-160.png" alt="" width="77" height="52">
+      <div class="marca__texto">
+        <p class="marca__supra">Transporte escolar</p>
+        <p class="marca__titulo">CEC Las Vizcachas</p>
+      </div>
+    </div>
+    <div class="cabecera__meta">
+      <span class="pill">Puente Alto</span>
+      <a class="boton boton--fantasma" href="#compartir" style="min-height:38px;font-size:14px;">Compartir</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ================= PORTADA ================= -->
+  <section class="portada contenedor">
+    <div class="portada__interior">
+      <p class="eyebrow">Chilean Eagles College · Sede Las Vizcachas</p>
+      <h1>¿Quién lleva a <em>tu hijo</em> al colegio?</h1>
+      <p class="portada__baja">
+        12 transportistas escolares de Puente Alto y el Cajón del Maipo. Escribe tu
+        calle o sector, mira la ruta de cada uno y contáctalo directo por WhatsApp.
+      </p>
+
+      <div class="cifras" aria-hidden="true">
+        <div class="cifra"><strong>12</strong><span>transportistas</span></div>
+        <div class="cifra"><strong id="cifra-paradas">35</strong><span>paradas</span></div>
+        <div class="cifra"><strong>2</strong><span>comunas</span></div>
+      </div>
+
+      <form class="buscador" role="search" onsubmit="return false">
+        <svg class="buscador__icono" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+          <path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <label class="sr-only" for="busqueda">Buscar por calle o sector</label>
+        <input id="busqueda" type="search" autocomplete="off" spellcheck="false"
+               placeholder="Tu calle o sector: Las Nieves, Casas Viejas, El Manzano…">
+        <button class="buscador__limpiar" type="button" id="limpiar" hidden>Limpiar</button>
+      </form>
+
+      <div class="chips" id="chips" role="group" aria-label="Filtrar por sector"></div>
+    </div>
+  </section>
+
+  <!-- ================= MAPA ================= -->
+  <section class="seccion-mapa contenedor" aria-labelledby="titulo-mapa">
+    <div class="mapa-encabezado">
+      <div>
+        <h2 id="titulo-mapa">Rutas y paradas</h2>
+        <p class="mapa-nota" id="mapa-nota">Toca un tío o una tía para ver su ruta.</p>
+      </div>
+      <div class="mapa-acciones">
+        <button class="boton boton--mini" id="btn-todas" type="button">Ver todas las paradas</button>
+        <button class="boton boton--mini" id="btn-centrar" type="button">Centrar mapa</button>
+      </div>
+    </div>
+    <div class="mapa-marco">
+      <div id="mapa" class="mapa" role="application" aria-label="Mapa de zonas de cobertura en Puente Alto"></div>
+    </div>
+  </section>
+
+  <!-- ================= LISTA ================= -->
+  <section class="seccion-lista contenedor" id="lista" aria-labelledby="titulo-lista">
+    <div class="lista-cabecera">
+      <h2 id="titulo-lista">Transportistas</h2>
+      <p class="contador" id="contador" aria-live="polite"></p>
+    </div>
+
+    <p class="aviso-demo" id="aviso-demo" hidden>
+      <span aria-hidden="true">🧪</span>
+      <span><strong>Versión de demostración.</strong> Los nombres, teléfonos y horarios son de ejemplo.
+      Falta cargar los datos reales antes de compartir el QR.</span>
+    </p>
+
+    <div class="tarjetas" id="tarjetas"></div>
+
+    <div class="vacio" id="vacio" hidden>
+      <h3>No encontramos esa calle</h3>
+      <p>Puede que esté fuera de las zonas cargadas. Escríbenos y te ayudamos a ubicar
+         al transportista que pasa por tu casa.</p>
+      <a class="boton" id="vacio-contacto" href="qr.html">Escribir a coordinación</a>
+    </div>
+  </section>
+
+  <!-- ================= CONFIANZA ================= -->
+  <section class="seccion-confianza contenedor">
+    <div class="confianza">
+      <h2>Antes de contratar, revisa cinco cosas</h2>
+      <p class="confianza__baja">Un furgón escolar autorizado se puede verificar. Tómate dos minutos con el tío o la tía que elijas.</p>
+      <div class="checks">
+        <div class="check">
+          <span class="check__num">1</span>
+          <p><strong>Patente y RENASTRE.</strong> Pide la patente y revísala en fiscalización.cl.</p>
+        </div>
+        <div class="check">
+          <span class="check__num">2</span>
+          <p><strong>Licencia A1 o A3.</strong> El conductor debe tener licencia profesional vigente.</p>
+        </div>
+        <div class="check">
+          <span class="check__num">3</span>
+          <p><strong>Antecedentes al día.</strong> Certificado del Registro Civil, sin anotaciones.</p>
+        </div>
+        <div class="check">
+          <span class="check__num">4</span>
+          <p><strong>Capacidad real.</strong> Los asientos no se negocian; con pre-básica va un adulto acompañante.</p>
+        </div>
+        <div class="check">
+          <span class="check__num">5</span>
+          <p><strong>Seguridad del vehículo.</strong> Revisión técnica, SOAP y extintor vigentes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= COMPARTIR ================= -->
+  <section class="seccion-compartir contenedor" id="compartir">
+    <div class="compartir">
+      <div>
+        <h2>Comparte esta página</h2>
+        <p>Este QR lleva directo a las rutas. Sírvelo para el portón del colegio, el grupo
+           de WhatsApp del curso o la reunión de apoderados.</p>
+        <div class="compartir__acciones">
+          <a class="boton" href="qr.html">Ver e imprimir el QR</a>
+          <button class="boton boton--fantasma" type="button" id="copiar-enlace">Copiar enlace</button>
+        </div>
+      </div>
+      <div class="compartir__qr">
+        <div class="qr-marco" id="qr-portada"></div>
+        <p class="qr-pie" id="qr-url">cargando…</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="pie">
+  <div class="contenedor pie__fila">
+    <p>
+      <span class="pie__marca">Transportistas escolares · CEC Las Vizcachas</span><br>
+      Las rutas son referenciales: confirma tu dirección con cada transportista.
+      Actualizado: <span id="pie-actualizado">—</span>.
+    </p>
+    <p>
+      Guía de referencia:
+      <a href="https://mtt.gob.cl/mtt-relanza-guia-practica-para-escoger-transporte-escolar/" target="_blank" rel="noopener">Ministerio de Transportes</a>
+    </p>
+  </div>
+</footer>
+
+<!-- ================= FICHA ================= -->
+<dialog class="detalle" id="detalle" aria-labelledby="detalle-nombre">
+  <div class="detalle__interior">
+    <div class="detalle__foto"><img id="detalle-foto" alt=""></div>
+    <div class="detalle__cabeza">
+      <div>
+        <h2 class="tarjeta__nombre" id="detalle-nombre">—</h2>
+        <p class="tarjeta__tipo" id="detalle-resumen">—</p>
+      </div>
+      <button class="detalle__cerrar" type="button" id="detalle-cerrar" aria-label="Cerrar ficha">✕</button>
+    </div>
+    <div class="detalle__cuerpo">
+      <div class="detalle__contacto" id="detalle-telefono"></div>
+      <h3>Paradas de la ruta</h3>
+      <ol class="paradas" id="detalle-paradas"></ol>
+      <p class="detalle__nota" id="detalle-sinruta" hidden>
+        Esta ruta todavía no está cargada. Escríbele por WhatsApp para consultar por tu sector.
+      </p>
+      <div class="detalle__acciones">
+        <a class="boton boton--wa" id="detalle-wa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+        <button class="boton boton--fantasma" type="button" id="detalle-ruta">Ver ruta</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="datos/datos.js"></script>
+<script src="assets/js/qrcode.js"></script>
+<script src="assets/js/qr.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
