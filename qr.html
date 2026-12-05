@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QR para imprimir · Transporte escolar CEC Las Vizcachas</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
+<link rel="stylesheet" href="assets/css/estilos.css">
+<link rel="stylesheet" href="assets/css/qr.css">
+</head>
+<body class="pagina-qr">
+
+<div class="barra">
+  <a class="barra__volver" href="index.html">← Volver a las rutas</a>
+  <div class="barra__acciones">
+    <button class="boton boton--mini" type="button" id="btn-png">Descargar QR en PNG</button>
+    <button class="boton boton--mini" type="button" id="btn-imprimir">Imprimir o guardar PDF</button>
+  </div>
+</div>
+
+<div class="campo-url">
+  <div style="width:100%">
+    <label for="url">Dirección que llevará el QR</label>
+    <input id="url" type="url" inputmode="url" spellcheck="false" placeholder="https://…">
+  </div>
+</div>
+
+<div class="aviso-qr" id="aviso" hidden>
+  <p><strong>Estás viendo el sitio en tu computador.</strong> Este QR apunta a una dirección local
+  y no va a funcionar en otros teléfonos. Cuando publiques el sitio, pega arriba la dirección real:
+  el QR y el afiche se actualizan solos.</p>
+</div>
+
+<!-- ============================ AFICHE A4 ============================ -->
+<div class="afiche-encuadre" id="encuadre">
+<div class="afiche" id="afiche">
+
+  <div class="afiche__marca">
+    <img class="afiche__logo" src="assets/img/logo-520.png" alt="">
+    <div>
+      <p>Transporte escolar</p>
+      <p>CEC Las Vizcachas</p>
+    </div>
+  </div>
+
+  <div class="afiche__cuerpo">
+    <h1>¿Buscas furgón escolar?</h1>
+    <p class="afiche__baja">Escanea el código y mira la ruta que hace cada uno de los 12 transportistas del colegio.</p>
+
+    <div class="afiche__qr" id="qr"></div>
+    <p class="afiche__url" id="url-texto">—</p>
+
+    <div class="afiche__stats">
+      <div class="afiche__stat"><strong>12</strong><span>transportistas</span></div>
+      <div class="afiche__stat"><strong>35</strong><span>paradas</span></div>
+      <div class="afiche__stat"><strong>2</strong><span>comunas</span></div>
+    </div>
+
+    <p class="afiche__pie">
+      <strong>Chilean Eagles College · Sede Las Vizcachas</strong><br>
+      Las rutas son referenciales: confirma tu dirección con cada transportista.
+    </p>
+  </div>
+
+</div>
+</div>
+
+<script src="datos/datos.js"></script>
+<script src="assets/js/qrcode.js"></script>
+<script src="assets/js/qr.js"></script>
+<script>
+(function () {
+  var D = window.DATOS || {};
+  var base = location.href.split('#')[0].split('?')[0].replace(/qr\.html$/, '');
+  var input = document.getElementById('url');
+  var cont = document.getElementById('qr');
+  var aviso = document.getElementById('aviso');
+  var urlTexto = document.getElementById('url-texto');
+
+  var inicial = (D.urlPublica && D.urlPublica.trim()) ? D.urlPublica.trim() : window.QR.url;
+  input.value = inicial;
+
+  function esLocal(u) {
+    return /^file:/i.test(u) || /localhost|127\.0\.0\.1|0\.0\.0\.0|^[a-z]:\\/i.test(u) || /^https?:\/\/192\.168\./i.test(u);
+  }
+
+  function pintar(u) {
+    u = (u || '').trim();
+    cont.innerHTML = '';
+    if (!u) {
+      aviso.hidden = false;
+      urlTexto.textContent = 'Falta la dirección';
+      return;
+    }
+    try {
+      var lienzo = window.QR.crearCanvas(u, 1000, 4);
+      lienzo.style.width = '86mm';
+      lienzo.style.height = '86mm';
+      cont.appendChild(lienzo);
+      urlTexto.textContent = u.replace(/^https?:\/\//, '');
+      aviso.hidden = !esLocal(u);
+    } catch (e) {
+      urlTexto.textContent = 'No se pudo generar el QR';
+      aviso.hidden = false;
+    }
+  }
+
+  input.addEventListener('input', function () {
+    clearTimeout(input._t);
+    input._t = setTimeout(function () { pintar(input.value); }, 250);
+  });
+
+  document.getElementById('btn-imprimir').addEventListener('click', function () { window.print(); });
+
+  document.getElementById('btn-png').addEventListener('click', function () {
+    var u = input.value.trim();
+    if (!u) return;
+    window.QR.descargar(u, 1600, 'qr-transporte-escolar.png');
+  });
+
+  pintar(inicial);
+
+  /* En pantallas angostas el afiche se escala para poder verlo completo. */
+  var afiche = document.getElementById('afiche');
+  var encuadre = document.getElementById('encuadre');
+
+  function ajustar() {
+    if (window.matchMedia('(min-width: 820px)').matches) {
+      afiche.style.transform = 'none';
+      encuadre.style.height = 'auto';
+      return;
+    }
+    var disponible = encuadre.clientWidth;
+    var escala = Math.min(1, disponible / afiche.offsetWidth);
+    afiche.style.transform = 'scale(' + escala + ')';
+    encuadre.style.height = Math.round(afiche.offsetHeight * escala) + 'px';
+  }
+
+  window.addEventListener('resize', ajustar);
+  ajustar();
+  setTimeout(ajustar, 300);
+})();
+</script>
+</body>
+</html>

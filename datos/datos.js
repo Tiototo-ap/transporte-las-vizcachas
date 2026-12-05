@@ -1,0 +1,219 @@
+/* =====================================================================
+   DATOS DEL SITIO  ·  Transporte escolar CEC Las Vizcachas
+   ---------------------------------------------------------------------
+   Este es el ÚNICO archivo que hay que editar para actualizar nombres,
+   teléfonos o rutas. El mapa, las tarjetas y el QR se arman solos desde
+   aquí.
+
+   Reglas simples:
+   - Los textos van entre "comillas dobles".
+   - Cada línea de datos termina con una coma, salvo la última.
+   - Las coordenadas son [latitud, longitud] con punto decimal.
+   - "paradas" es la lista ordenada de lugares que recorre cada tío.
+     Los ids tienen que existir en la lista "lugares".
+   ===================================================================== */
+
+window.DATOS = {
+
+  demo: false,
+
+  actualizado: "diciembre 2026",
+
+  /* Dirección pública del sitio, sin "/" al final.
+     Si queda vacía, el QR usa la dirección desde donde se abrió la página. */
+  urlPublica: "",
+
+  colegio: {
+    nombre: "Chilean Eagles College",
+    sede: "Las Vizcachas",
+    direccion: "Los Castaños, Las Vizcachas, Puente Alto",
+    lat: -33.59696,
+    lng: -70.52240
+  },
+
+  /* Contacto general para apoderados que no encuentran su sector. */
+  contacto: {
+    nombre: "Tía Ximena",
+    rol: "Coordinación de transportistas",
+    whatsapp: "56975165510",
+    telefono: "+56 9 7516 5510"
+  },
+
+  /* ------------------------------------------------------------------
+     AGRUPACIONES  ·  para los botones de filtro
+     ------------------------------------------------------------------ */
+  areas: [
+    { id: "norte", nombre: "Norte" },
+    { id: "norponiente", nombre: "Norponiente" },
+    { id: "centro", nombre: "Centro" },
+    { id: "oriente", nombre: "Oriente" },
+    { id: "cajon", nombre: "Cajón del Maipo" }
+  ],
+
+  /* ------------------------------------------------------------------
+     LUGARES  ·  paradas y sectores reales sobre el mapa
+     "radio" está en metros: cuánto abarca esa parada.
+     ------------------------------------------------------------------ */
+  lugares: [
+    /* --- Norte --- */
+    { id: "sanjosedelaestrella", nombre: "San José de la Estrella", area: "norte", lat: -33.55382, lng: -70.58656, radio: 600 },
+    { id: "diegoportales", nombre: "Diego Portales", area: "norte", lat: -33.55871, lng: -70.55384, radio: 450 },
+    { id: "ciudaddeleste", nombre: "Ciudad del Este", area: "norte", lat: -33.56416, lng: -70.54883, radio: 700 },
+    { id: "lostoros", nombre: "Los Toros", area: "norte", lat: -33.56700, lng: -70.56600, radio: 600 },
+    { id: "lasnieves", nombre: "Las Nieves", area: "norte", lat: -33.57576, lng: -70.56005, radio: 700 },
+    { id: "elpenon", nombre: "El Peñón / Pie Andino", area: "norte", lat: -33.57533, lng: -70.53502, radio: 800 },
+    { id: "ramonvenegas", nombre: "Ramón Venegas", area: "norte", lat: -33.58350, lng: -70.55550, radio: 450 },
+    { id: "parquesanfrancisco", nombre: "Parque San Francisco", area: "norte", lat: -33.58518, lng: -70.56755, radio: 600 },
+    { id: "troncalsanfrancisco", nombre: "Troncal San Francisco", area: "norte", lat: -33.58337, lng: -70.56634, radio: 400 },
+    { id: "mexico", nombre: "Av. México", area: "norte", lat: -33.58500, lng: -70.56200, radio: 500 },
+    { id: "haciendaelpenon", nombre: "Hacienda El Peñón", area: "norte", lat: -33.58792, lng: -70.50960, radio: 800 },
+    { id: "pasoalto", nombre: "Paso Alto", area: "norte", lat: -33.58924, lng: -70.53761, radio: 500 },
+    { id: "plazaviva", nombre: "Plaza Viva", area: "norte", lat: -33.59259, lng: -70.55017, radio: 600 },
+    { id: "haciendaconquistadores", nombre: "Hacienda Los Conquistadores", area: "norte", lat: -33.59734, lng: -70.54897, radio: 500 },
+    { id: "troncallastorres", nombre: "Troncal Las Torres", area: "norte", lat: -33.59329, lng: -70.53944, radio: 500 },
+
+    /* --- Norponiente --- */
+    { id: "primavera", nombre: "La Primavera", area: "norponiente", lat: -33.59288, lng: -70.59065, radio: 500 },
+    { id: "ciudaddelsol", nombre: "Ciudad del Sol", area: "norponiente", lat: -33.59600, lng: -70.58954, radio: 700 },
+
+    /* --- Centro --- */
+    { id: "parquesancarlos", nombre: "Parque San Carlos", area: "centro", lat: -33.59600, lng: -70.58300, radio: 500 },
+    { id: "sancarlos", nombre: "San Carlos", area: "centro", lat: -33.59855, lng: -70.58163, radio: 600 },
+    { id: "centro", nombre: "Centro de Puente Alto", area: "centro", lat: -33.60952, lng: -70.57584, radio: 800 },
+    { id: "germanebbinghaus", nombre: "Germán Ebbinghaus", area: "centro", lat: -33.61628, lng: -70.56800, radio: 500 },
+
+    /* --- Oriente --- */
+    { id: "jardinesdevizcachas", nombre: "Jardines de Vizcachas", area: "oriente", lat: -33.60019, lng: -70.51870, radio: 500 },
+    { id: "lasvizcachas", nombre: "Las Vizcachas", area: "oriente", lat: -33.59700, lng: -70.52300, radio: 700 },
+    { id: "casasviejas", nombre: "Casas Viejas", area: "oriente", lat: -33.60822, lng: -70.53220, radio: 700 },
+    { id: "brisasdelmaipo", nombre: "Brisas del Maipo", area: "oriente", lat: -33.60571, lng: -70.54111, radio: 500 },
+    { id: "lomasdelmaipo", nombre: "Lomas del Maipo", area: "oriente", lat: -33.60632, lng: -70.53907, radio: 500 },
+    { id: "lomasdeeyzaguirre", nombre: "Lomas de Eyzaguirre", area: "oriente", lat: -33.61264, lng: -70.54075, radio: 500 },
+
+    /* --- Cajón del Maipo --- */
+    { id: "laobra", nombre: "La Obra", area: "cajon", lat: -33.59150, lng: -70.48476, radio: 600 },
+    { id: "lasvertientes", nombre: "Las Vertientes", area: "cajon", lat: -33.58814, lng: -70.46268, radio: 600 },
+    { id: "elcanelo", nombre: "El Canelo", area: "cajon", lat: -33.57795, lng: -70.45366, radio: 600 },
+    { id: "elmanzano", nombre: "El Manzano", area: "cajon", lat: -33.58426, lng: -70.39608, radio: 600 },
+    { id: "lavictoria", nombre: "La Victoria", area: "cajon", lat: -33.63200, lng: -70.37000, radio: 500 },
+    { id: "sjmaipo", nombre: "San José de Maipo", area: "cajon", lat: -33.64040, lng: -70.35278, radio: 900 },
+    { id: "guayacan", nombre: "Guayacán", area: "cajon", lat: -33.61841, lng: -70.34846, radio: 600 },
+    { id: "lagunillas", nombre: "Camino Lagunillas", area: "cajon", lat: -33.62924, lng: -70.31134, radio: 800 }
+  ],
+
+  /* ------------------------------------------------------------------
+     TRANSPORTISTAS
+     Si todavía no hay teléfono, dejar telefono y whatsapp vacíos: la
+     tarjeta muestra "contacto por confirmar".
+     ------------------------------------------------------------------ */
+  transportistas: [
+    {
+      id: "ximena",
+      nombre: "Tía Ximena",
+      foto: "assets/img/tios/ximena.jpg",
+      color: "#0D69B0",
+      telefono: "+56 9 7516 5510",
+      whatsapp: "56975165510",
+      paradas: ["ciudaddeleste", "diegoportales", "mexico", "sancarlos", "plazaviva", "troncallastorres"]
+    },
+    {
+      id: "francisco",
+      nombre: "Tío Francisco",
+      foto: "assets/img/tios/francisco.jpg",
+      color: "#E8A400",
+      telefono: "+56 9 7671 0899",
+      whatsapp: "56976710899",
+      paradas: ["lasvertientes", "laobra", "haciendaelpenon"]
+    },
+    {
+      id: "mario",
+      nombre: "Tío Mario",
+      foto: "assets/img/tios/mario.jpg",
+      color: "#E23D47",
+      telefono: "+56 9 5220 4174",
+      whatsapp: "56952204174",
+      paradas: ["germanebbinghaus", "lomasdeeyzaguirre", "brisasdelmaipo", "casasviejas"]
+    },
+    {
+      id: "carito",
+      nombre: "Tía Carito",
+      foto: "assets/img/tios/carito.jpg",
+      color: "#C2185B",
+      telefono: "+56 9 5728 3133",
+      whatsapp: "56957283133",
+      paradas: ["sanjosedelaestrella", "mexico", "lostoros", "troncallastorres"]
+    },
+    {
+      id: "diego",
+      nombre: "Tío Diego",
+      foto: "assets/img/tios/diego.jpg",
+      color: "#6A4FA3",
+      telefono: "+56 9 7137 4894",
+      whatsapp: "56971374894",
+      paradas: ["sjmaipo", "lagunillas", "lavictoria", "guayacan", "elmanzano", "elcanelo", "lasvertientes", "laobra", "lasvizcachas"]
+    },
+    {
+      id: "cata",
+      nombre: "Tía Cata",
+      foto: "assets/img/tios/cata.jpg",
+      color: "#E06A2B",
+      telefono: "+56 9 8792 7682",
+      whatsapp: "56987927682",
+      paradas: ["parquesancarlos", "mexico", "lostoros", "elpenon", "lasnieves", "plazaviva", "pasoalto"]
+    },
+    {
+      id: "carlos",
+      nombre: "Tío Carlos",
+      foto: "assets/img/tios/carlos.jpg",
+      color: "#2E9E5B",
+      telefono: "+56 9 5023 3361",
+      whatsapp: "56950233361",
+      paradas: ["primavera", "brisasdelmaipo", "lomasdelmaipo", "casasviejas", "jardinesdevizcachas"]
+    },
+    {
+      id: "mariela",
+      nombre: "Tía Mariela",
+      foto: "assets/img/tios/mariela.jpg",
+      color: "#17879B",
+      telefono: "+56 9 5666 2827",
+      whatsapp: "56956662827",
+      paradas: ["ciudaddelsol", "lasnieves", "sancarlos", "parquesanfrancisco", "plazaviva", "troncalsanfrancisco", "troncallastorres"]
+    },
+    {
+      id: "roberto",
+      nombre: "Tío Roberto",
+      foto: "assets/img/tios/roberto.jpg",
+      color: "#4C63B6",
+      telefono: "+56 9 8809 5659",
+      whatsapp: "56988095659",
+      paradas: ["ciudaddelsol", "elpenon", "ramonvenegas", "plazaviva", "troncallastorres", "haciendaelpenon"]
+    },
+    {
+      id: "anita",
+      nombre: "Tía Anita",
+      foto: "assets/img/tios/anita.jpg",
+      color: "#8D6E63",
+      telefono: "+56 9 8614 3500",
+      whatsapp: "56986143500",
+      paradas: []
+    },
+    {
+      id: "nilsa",
+      nombre: "Tía Nilsa",
+      foto: "assets/img/tios/nilsa.jpg",
+      color: "#00897B",
+      telefono: "+56 9 3541 4708",
+      whatsapp: "56935414708",
+      paradas: []
+    },
+    {
+      id: "paola",
+      nombre: "Tía Paola",
+      foto: "assets/img/tios/paola.jpg",
+      color: "#546E7A",
+      telefono: "+56 9 6237 4832",
+      whatsapp: "56962374832",
+      paradas: ["brisasdelmaipo", "lomasdeeyzaguirre", "pasoalto", "sancarlos", "plazaviva", "troncalsanfrancisco", "haciendaconquistadores", "jardinesdevizcachas"]
+    }
+  ]
+};
