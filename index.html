@@ -12,7 +12,7 @@
 <meta property="og:locale" content="es_CL">
 <link rel="icon" href="assets/img/favicon.png" type="image/png">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="assets/css/estilos.css">
+<link rel="stylesheet" href="assets/css/estilos.css?v=4">
 </head>
 <body>
 <a class="saltar" href="#lista">Saltar a la lista de transportistas</a>
@@ -74,13 +74,19 @@
         <p class="mapa-nota" id="mapa-nota">Toca el mapa donde está tu casa y te mostramos cuántos tíos pasan por ahí. Cada área de color es la zona de trabajo de uno.</p>
       </div>
       <div class="mapa-acciones">
-        <button class="boton boton--mini" id="btn-todas" type="button">Ver todas las paradas</button>
+        <button class="boton boton--mini boton--marcar" id="btn-marcar" type="button">Marcar mi casa</button>
         <button class="boton boton--mini" id="btn-ubicacion" type="button">Usar mi ubicación</button>
-        <button class="boton boton--mini" id="btn-centrar" type="button">Centrar mapa</button>
+        <button class="boton boton--mini" id="btn-todas" type="button">Ver todas las paradas</button>
       </div>
     </div>
-    <div class="mapa-marco">
+    <div class="mapa-marco" id="mapa-marco">
       <div id="mapa" class="mapa" role="application" aria-label="Mapa de zonas de trabajo en Puente Alto"></div>
+      <div class="mapa-aviso" id="mapa-aviso" hidden>
+        <span aria-hidden="true">👆</span>
+        <span class="mapa-aviso__texto">Toca en el mapa dónde está tu casa</span>
+        <button class="boton boton--mini" type="button" id="cancelar-marca">Cancelar</button>
+      </div>
+      <p class="error-js" id="error-js" hidden></p>
     </div>
 
     <div class="resultado-punto" id="resultado-punto" hidden>
@@ -208,9 +214,9 @@
 </dialog>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="datos/datos.js"></script>
-<script src="assets/js/qrcode.js"></script>
-<script src="assets/js/qr.js"></script>
-<script src="assets/js/app.js"></script>
+<script src="datos/datos.js?v=4"></script>
+<script src="assets/js/qrcode.js?v=4"></script>
+<script src="assets/js/qr.js?v=4"></script>
+<script src="assets/js/app.js?v=4"></script>
 </body>
 </html>

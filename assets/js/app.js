@@ -17,6 +17,15 @@
 
   var estado = { q: '', area: null, driver: null, punto: null, coincidencias: [] };
 
+  /* Si algo falla en el mapa, se avisa en pantalla en vez de quedarse en silencio. */
+  window.addEventListener('error', function (ev) {
+    var caja = document.getElementById('error-js');
+    if (caja) {
+      caja.hidden = false;
+      caja.textContent = 'Error en el mapa: ' + (ev.message || 'desconocido');
+    }
+  });
+
   /* ---------------- utilidades ---------------- */
 
   function norm(t) {
@@ -250,11 +259,11 @@
 
       if (modo === 'todas') {
         L.polygon(poli, {
-          color: '#0d69b0',
-          weight: 1,
-          opacity: 0.35,
-          fillColor: '#0d69b0',
-          fillOpacity: 0.06,
+          color: t.color,
+          weight: 2,
+          opacity: 0.75,
+          fillColor: t.color,
+          fillOpacity: 0.14,
           interactive: false
         }).addTo(capaCobertura);
         return;
@@ -264,10 +273,10 @@
 
       L.polygon(poli, {
         color: t.color,
-        weight: 2.4,
+        weight: 3,
         opacity: 0.95,
         fillColor: t.color,
-        fillOpacity: 0.18,
+        fillOpacity: 0.22,
         interactive: false
       }).addTo(capaCobertura);
     });
@@ -368,13 +377,15 @@
       icon: L.divIcon({
         className: 'pin-lienzo',
         html: '<span class="pin-casa" aria-hidden="true"></span>',
-        iconSize: [30, 30],
-        iconAnchor: [15, 15]
+        iconSize: [36, 36],
+        iconAnchor: [18, 18]
       }),
       zIndexOffset: 1000,
-      title: 'Tu ubicación',
+      title: 'Tu casa',
       alt: 'Punto marcado en el mapa'
-    }).addTo(capaPunto);
+    }).addTo(capaPunto).bindTooltip('Tu casa', {
+      permanent: true, direction: 'right', className: 'etiqueta-mapa', offset: [16, 0]
+    });
 
     pintarCoberturas('punto', estado.coincidencias);
     pintarResultado();
@@ -431,6 +442,7 @@
     nota('Buscando tu ubicación…');
     navigator.geolocation.getCurrentPosition(function (pos) {
       var p = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+      desactivarMarcar();
       mapa.setView(p, 16);
       analizarPunto(p);
     }, function () {
@@ -438,7 +450,27 @@
     }, { enableHighAccuracy: true, timeout: 8000, maximumAge: 60000 });
   }
 
-  mapa.on('click', function (e) { analizarPunto(e.latlng); });
+  /* --- modo "marcar mi casa" --- */
+
+  var modoMarcar = false;
+
+  function activarMarcar() {
+    modoMarcar = true;
+    $('#mapa-aviso').hidden = false;
+    $('#mapa-marco').classList.add('mapa-marco--marcando');
+    nota('Toca en el mapa dónde está tu casa.');
+  }
+
+  function desactivarMarcar() {
+    modoMarcar = false;
+    $('#mapa-aviso').hidden = true;
+    $('#mapa-marco').classList.remove('mapa-marco--marcando');
+  }
+
+  mapa.on('click', function (e) {
+    analizarPunto(e.latlng);
+    if (modoMarcar) desactivarMarcar();
+  });
 
   /* ---------------- tarjetas ---------------- */
 
@@ -678,7 +710,11 @@
   /* ---------------- varios ---------------- */
 
   $('#btn-todas').addEventListener('click', verTodo);
-  $('#btn-centrar').addEventListener('click', verTodo);
+  $('#btn-marcar').addEventListener('click', activarMarcar);
+  $('#cancelar-marca').addEventListener('click', function () {
+    desactivarMarcar();
+    nota('Toca "Marcar mi casa" o el mapa para buscar por tu dirección.');
+  });
   $('#btn-ubicacion').addEventListener('click', usarUbicacion);
   $('#quitar-punto').addEventListener('click', function () { quitarPunto(false); });
 
@@ -711,6 +747,14 @@
 
   pintarCoberturas('todas');
   mapa.fitBounds(limitesDe(idsPuenteAlto()), { padding: [40, 40] });
+
+  try {
+    if (capaCobertura.getLayers().length === 0) {
+      var aviso = $('#error-js');
+      aviso.hidden = false;
+      aviso.textContent = 'No se pudieron dibujar las áreas de cobertura.';
+    }
+  } catch (e) { /* sin problema */ }
 
   if (window.QR) {
     var esLocal = /^(file:|https?:\/\/(localhost|127\.0\.0\.1|0\.0\.0\.0|192\.168\.))/i.test(window.location.href);
