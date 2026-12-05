@@ -181,7 +181,7 @@
     scrollWheelZoom: false,
     zoomControl: true,
     attributionControl: true
-  });
+  }).setView([-33.600, -70.560], 12);
 
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
