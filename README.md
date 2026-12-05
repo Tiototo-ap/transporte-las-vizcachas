@@ -24,14 +24,20 @@ el computador encendido. Se publican gratis en internet.
 
 ### Qué hace
 
-- **Buscador por calle o sector.** El apoderado escribe "Las Nieves",
-  "Guayacán" o "Casas Viejas" y ve quién pasa por ahí.
-- **Mapa de rutas.** Al tocar "Ver ruta" se dibuja el recorrido de ese tío,
-  con sus paradas numeradas y el área que cubre cada una.
-- **Ficha con foto, teléfono y ruta completa.** WhatsApp directo con mensaje
-  ya escrito, y el número visible para llamar.
+- **Buscar tocando el mapa.** El apoderado marca su casa en el mapa (o usa el
+  botón "Usar mi ubicación") y el sitio le dice **cuántos tíos pasan por ese
+  punto**, ordenados por cercanía.
+- **Áreas de trabajo delimitadas.** Cada tío tiene su zona dibujada con un
+  color y un borde; al elegirlo se aísla su área y se marcan sus paradas.
+- **Buscador por calle o sector.** Escribiendo "Las Nieves", "Guayacán" o
+  "Casas Viejas" se filtran las fichas.
+- **Ficha con foto, número, teléfono y ruta completa.** WhatsApp directo con
+  mensaje ya escrito, y el número visible para llamar.
 - **Filtros por zona**: Norte, Norponiente, Centro, Oriente y Cajón del Maipo.
 - **Afiche con QR** para el portón del colegio o el grupo de WhatsApp.
+
+Los transportistas están **numerados del 1 al 12** y el sitio los muestra en
+ese orden.
 
 ---
 
@@ -118,6 +124,7 @@ Las paradas están en `lugares`:
 
 ```js
 {
+  numero: 2,
   id: "ximena",
   nombre: "Tía Ximena",
   foto: "assets/img/tios/ximena.jpg",
@@ -128,7 +135,10 @@ Las paradas están en `lugares`:
 }
 ```
 
+- `numero`: el orden en que aparece (1 al 12).
 - `paradas`: en orden, los ids de la lista de `lugares`.
+- El **área de color** se calcula sola: es el contorno que envuelve todas sus
+  paradas según el `radio` de cada una.
 - `whatsapp`: número completo sin "+" ni espacios.
 - Si no hay teléfono todavía, dejar `telefono: ""` y `whatsapp: ""`: la tarjeta
   muestra "Teléfono por confirmar".

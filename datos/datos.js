@@ -108,6 +108,7 @@ window.DATOS = {
      ------------------------------------------------------------------ */
   transportistas: [
     {
+      numero: 2,
       id: "ximena",
       nombre: "Tía Ximena",
       foto: "assets/img/tios/ximena.jpg",
@@ -117,6 +118,7 @@ window.DATOS = {
       paradas: ["ciudaddeleste", "diegoportales", "mexico", "sancarlos", "plazaviva", "troncallastorres"]
     },
     {
+      numero: 1,
       id: "francisco",
       nombre: "Tío Francisco",
       foto: "assets/img/tios/francisco.jpg",
@@ -126,6 +128,7 @@ window.DATOS = {
       paradas: ["lasvertientes", "laobra", "haciendaelpenon"]
     },
     {
+      numero: 12,
       id: "mario",
       nombre: "Tío Mario",
       foto: "assets/img/tios/mario.jpg",
@@ -135,6 +138,7 @@ window.DATOS = {
       paradas: ["germanebbinghaus", "lomasdeeyzaguirre", "brisasdelmaipo", "casasviejas"]
     },
     {
+      numero: 9,
       id: "carito",
       nombre: "Tía Carito",
       foto: "assets/img/tios/carito.jpg",
@@ -144,6 +148,7 @@ window.DATOS = {
       paradas: ["sanjosedelaestrella", "mexico", "lostoros", "troncallastorres"]
     },
     {
+      numero: 10,
       id: "diego",
       nombre: "Tío Diego",
       foto: "assets/img/tios/diego.jpg",
@@ -153,6 +158,7 @@ window.DATOS = {
       paradas: ["sjmaipo", "lagunillas", "lavictoria", "guayacan", "elmanzano", "elcanelo", "lasvertientes", "laobra", "lasvizcachas"]
     },
     {
+      numero: 7,
       id: "cata",
       nombre: "Tía Cata",
       foto: "assets/img/tios/cata.jpg",
@@ -162,6 +168,7 @@ window.DATOS = {
       paradas: ["parquesancarlos", "mexico", "lostoros", "elpenon", "lasnieves", "plazaviva", "pasoalto"]
     },
     {
+      numero: 11,
       id: "carlos",
       nombre: "Tío Carlos",
       foto: "assets/img/tios/carlos.jpg",
@@ -171,6 +178,7 @@ window.DATOS = {
       paradas: ["primavera", "brisasdelmaipo", "lomasdelmaipo", "casasviejas", "jardinesdevizcachas"]
     },
     {
+      numero: 4,
       id: "mariela",
       nombre: "Tía Mariela",
       foto: "assets/img/tios/mariela.jpg",
@@ -180,6 +188,7 @@ window.DATOS = {
       paradas: ["ciudaddelsol", "lasnieves", "sancarlos", "parquesanfrancisco", "plazaviva", "troncalsanfrancisco", "troncallastorres"]
     },
     {
+      numero: 6,
       id: "roberto",
       nombre: "Tío Roberto",
       foto: "assets/img/tios/roberto.jpg",
@@ -189,6 +198,7 @@ window.DATOS = {
       paradas: ["ciudaddelsol", "elpenon", "ramonvenegas", "plazaviva", "troncallastorres", "haciendaelpenon"]
     },
     {
+      numero: 8,
       id: "anita",
       nombre: "Tía Anita",
       foto: "assets/img/tios/anita.jpg",
@@ -198,6 +208,7 @@ window.DATOS = {
       paradas: []
     },
     {
+      numero: 3,
       id: "nilsa",
       nombre: "Tía Nilsa",
       foto: "assets/img/tios/nilsa.jpg",
@@ -207,6 +218,7 @@ window.DATOS = {
       paradas: []
     },
     {
+      numero: 5,
       id: "paola",
       nombre: "Tía Paola",
       foto: "assets/img/tios/paola.jpg",

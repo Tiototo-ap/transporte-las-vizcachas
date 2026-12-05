@@ -984,3 +984,88 @@ dialog.detalle::backdrop {
   * { transition: none !important; animation: none !important; }
   .tarjeta:hover { transform: none; }
 }
+
+
+/* ---------------------------------------------------------------------
+   Numeración de transportistas
+   --------------------------------------------------------------------- */
+
+.tarjeta__foto { position: relative; }
+
+.tarjeta__numero {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--tinta);
+  font-size: 14px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, .3);
+  border: 1px solid rgba(15, 23, 42, .08);
+}
+
+.ficha__num {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--tinta);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+}
+
+/* ---------------------------------------------------------------------
+   Resultado de la búsqueda en el mapa
+   --------------------------------------------------------------------- */
+
+.resultado-punto {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #fff;
+  border: 1px solid var(--borde-fuerte);
+  border-left: 4px solid var(--azul);
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-top: 12px;
+  box-shadow: var(--sombra-suave);
+}
+
+.resultado-punto--vacio { border-left-color: var(--rojo); }
+
+.resultado-punto__icono { font-size: 20px; line-height: 1; }
+
+.resultado-punto__texto { flex: 1; min-width: 0; }
+
+.resultado-punto__titulo { font-size: 15px; font-weight: 800; }
+
+.resultado-punto__detalle {
+  font-size: 13px;
+  color: var(--tinta-suave);
+  margin-top: 2px;
+}
+
+.pin-casa {
+  display: block;
+  width: 18px;
+  height: 18px;
+  margin: 6px;
+  border-radius: 50%;
+  background: var(--rojo);
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 6px rgba(232, 61, 71, .22), 0 3px 10px rgba(15, 23, 42, .3);
+}
+
+@media (max-width: 560px) {
+  .resultado-punto { flex-wrap: wrap; }
+  .resultado-punto__texto { flex: 1 1 100%; order: 2; }
+  .resultado-punto .boton { order: 3; }
+}

@@ -1,5 +1,5 @@
 /* =====================================================================
-   Lógica del sitio  ·  mapa de rutas, buscador y fichas
+   Lógica del sitio  ·  mapa de áreas, búsqueda por punto y fichas
    No hace falta editar este archivo: los datos están en datos/datos.js
    ===================================================================== */
 (function () {
@@ -10,9 +10,12 @@
 
   var lugares = {};
   D.lugares.forEach(function (l) { lugares[l.id] = l; });
-  var equipo = D.transportistas.filter(function (t) { return t && t.id; });
 
-  var estado = { q: '', area: null, driver: null };
+  var equipo = D.transportistas.slice().sort(function (a, b) {
+    return (a.numero || 99) - (b.numero || 99);
+  });
+
+  var estado = { q: '', area: null, driver: null, punto: null, coincidencias: [] };
 
   /* ---------------- utilidades ---------------- */
 
@@ -47,7 +50,10 @@
   }
 
   function visibles() {
-    return equipo.filter(function (t) { return coincide(t) && enArea(t, estado.area); });
+    return equipo.filter(function (t) {
+      if (estado.punto && estado.coincidencias.indexOf(t.id) === -1) return false;
+      return coincide(t) && enArea(t, estado.area);
+    });
   }
 
   function porId(id) {
@@ -60,6 +66,104 @@
   function enlaceWhatsApp(t) {
     var texto = 'Hola ' + t.nombre + ', vi la página de transporte escolar del CEC Las Vizcachas y quiero consultar por un cupo.';
     return 'https://wa.me/' + soloDigitos(t.whatsapp) + '?text=' + encodeURIComponent(texto);
+  }
+
+  function areaNombre(id) {
+    for (var i = 0; i < D.areas.length; i++) if (D.areas[i].id === id) return D.areas[i].nombre;
+    return '';
+  }
+
+  /* ---------------- geometría: área de trabajo de cada tío ---------------- */
+
+  var cacheCobertura = {};
+
+  function puntosDelCirculo(l, cuantos) {
+    var pts = [];
+    var dLat = l.radio / 111320;
+    var dLng = l.radio / (111320 * Math.cos(l.lat * Math.PI / 180));
+    for (var i = 0; i < cuantos; i++) {
+      var a = (i / cuantos) * Math.PI * 2;
+      pts.push([l.lat + dLat * Math.sin(a), l.lng + dLng * Math.cos(a)]);
+    }
+    return pts;
+  }
+
+  /* Casco convexo (Andrew monotone chain) sobre [lat, lng]. */
+  function cascoConvexo(puntos) {
+    if (puntos.length < 3) return puntos.slice();
+    var pts = puntos.slice().sort(function (a, b) {
+      return a[1] === b[1] ? a[0] - b[0] : a[1] - b[1];
+    });
+
+    function cross(o, a, b) {
+      return (a[1] - o[1]) * (b[0] - o[0]) - (a[0] - o[0]) * (b[1] - o[1]);
+    }
+
+    var bajo = [];
+    for (var i = 0; i < pts.length; i++) {
+      while (bajo.length >= 2 && cross(bajo[bajo.length - 2], bajo[bajo.length - 1], pts[i]) <= 0) bajo.pop();
+      bajo.push(pts[i]);
+    }
+    var alto = [];
+    for (var j = pts.length - 1; j >= 0; j--) {
+      while (alto.length >= 2 && cross(alto[alto.length - 2], alto[alto.length - 1], pts[j]) <= 0) alto.pop();
+      alto.push(pts[j]);
+    }
+    bajo.pop();
+    alto.pop();
+    return bajo.concat(alto);
+  }
+
+  function cobertura(t) {
+    if (cacheCobertura[t.id]) return cacheCobertura[t.id];
+    var puntos = [];
+    t.paradas.forEach(function (id) {
+      var l = lugares[id];
+      if (!l) return;
+      puntos = puntos.concat(puntosDelCirculo(l, 14));
+    });
+    var poli = puntos.length ? cascoConvexo(puntos) : [];
+    cacheCobertura[t.id] = poli;
+    return poli;
+  }
+
+  function dentroDe(p, poli) {
+    var x = p.lng, y = p.lat, dentro = false;
+    for (var i = 0, j = poli.length - 1; i < poli.length; j = i++) {
+      var xi = poli[i][1], yi = poli[i][0];
+      var xj = poli[j][1], yj = poli[j][0];
+      var cruza = ((yi > y) !== (yj > y)) && (x < ((xj - xi) * (y - yi)) / (yj - yi) + xi);
+      if (cruza) dentro = !dentro;
+    }
+    return dentro;
+  }
+
+  function distanciaM(a, b) {
+    var R = 6371000;
+    var rad = Math.PI / 180;
+    var dLat = (b.lat - a.lat) * rad;
+    var dLng = (b.lng - a.lng) * rad;
+    var s = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+      Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+    return 2 * R * Math.atan2(Math.sqrt(s), Math.sqrt(1 - s));
+  }
+
+  function distanciaAParada(t, punto) {
+    var menor = Infinity;
+    t.paradas.forEach(function (id) {
+      var l = lugares[id];
+      if (!l) return;
+      var d = distanciaM(punto, { lat: l.lat, lng: l.lng });
+      if (d < menor) menor = d;
+    });
+    return menor;
+  }
+
+  function textoDistancia(d) {
+    if (!isFinite(d)) return 'sin paradas';
+    if (d < 80) return 'muy cerca';
+    if (d < 950) return 'a ' + Math.round(d / 50) * 50 + ' m';
+    return 'a ' + (d / 1000).toFixed(1).replace('.', ',') + ' km';
   }
 
   /* ---------------- mapa ---------------- */
@@ -76,7 +180,9 @@
   }).addTo(mapa);
 
   var capaBase = L.layerGroup().addTo(mapa);
+  var capaCobertura = L.layerGroup().addTo(mapa);
   var capaRuta = L.layerGroup().addTo(mapa);
+  var capaPunto = L.layerGroup().addTo(mapa);
 
   L.circleMarker([D.colegio.lat, D.colegio.lng], {
     radius: 8, color: '#ffffff', weight: 3, fillColor: '#fbc02d', fillOpacity: 1
@@ -84,18 +190,15 @@
     permanent: true, direction: 'right', className: 'etiqueta-mapa', offset: [10, 0]
   });
 
-  var puntosBase = [];
   D.lugares.forEach(function (l) {
-    var m = L.circleMarker([l.lat, l.lng], {
-      radius: 4.5,
+    L.circleMarker([l.lat, l.lng], {
+      radius: 3,
       color: '#0d69b0',
-      weight: 1.5,
-      opacity: 0.55,
+      weight: 1,
+      opacity: 0.4,
       fillColor: '#0d69b0',
-      fillOpacity: 0.18
-    }).addTo(capaBase);
-    m.bindTooltip(l.nombre, { direction: 'top', className: 'etiqueta-mapa', offset: [0, -6] });
-    puntosBase.push(m);
+      fillOpacity: 0.25
+    }).addTo(capaBase).bindTooltip(l.nombre, { direction: 'top', className: 'etiqueta-mapa', offset: [0, -6] });
   });
 
   function limitesDe(ids) {
@@ -136,10 +239,38 @@
     window.scrollTo({ top: y, behavior: 'smooth' });
   }
 
-  function limpiarRuta() {
-    capaRuta.clearLayers();
-    estado.driver = null;
-    marcarTarjeta(null);
+  /* modo: 'todas' | 'driver' | 'punto' */
+  function pintarCoberturas(modo, resaltadas) {
+    capaCobertura.clearLayers();
+    resaltadas = resaltadas || [];
+
+    equipo.forEach(function (t) {
+      var poli = cobertura(t);
+      if (!poli.length) return;
+
+      if (modo === 'todas') {
+        L.polygon(poli, {
+          color: '#0d69b0',
+          weight: 1,
+          opacity: 0.35,
+          fillColor: '#0d69b0',
+          fillOpacity: 0.06,
+          interactive: false
+        }).addTo(capaCobertura);
+        return;
+      }
+
+      if (resaltadas.indexOf(t.id) === -1) return;
+
+      L.polygon(poli, {
+        color: t.color,
+        weight: 2.4,
+        opacity: 0.95,
+        fillColor: t.color,
+        fillOpacity: 0.18,
+        interactive: false
+      }).addTo(capaCobertura);
+    });
   }
 
   function dibujarRuta(t) {
@@ -151,10 +282,10 @@
       L.circle([l.lat, l.lng], {
         radius: l.radio,
         color: t.color,
-        weight: 1.5,
-        opacity: 0.55,
+        weight: 1,
+        opacity: 0.35,
         fillColor: t.color,
-        fillOpacity: 0.12,
+        fillOpacity: 0.1,
         interactive: false
       }).addTo(capaRuta);
 
@@ -174,7 +305,7 @@
       L.polyline(puntos.map(function (l) { return [l.lat, l.lng]; }), {
         color: t.color,
         weight: 3,
-        opacity: 0.75,
+        opacity: 0.8,
         dashArray: '7 7',
         interactive: false
       }).addTo(capaRuta);
@@ -185,14 +316,16 @@
     var t = porId(id);
     if (!t) return;
 
+    quitarPunto(true);
     estado.driver = id;
     dibujarRuta(t);
+    pintarCoberturas('driver', [id]);
     marcarTarjeta(id);
 
     if (t.paradas.length) {
       var b = limitesDe(t.paradas);
       if (b) mapa.fitBounds(b, { padding: [50, 50], maxZoom: 14 });
-      nota('Ruta de ' + t.nombre + ': ' + nombresDe(t).length + ' paradas. Toca los números para ver cada una.');
+      nota('Área de ' + t.nombre + ': ' + nombresDe(t).length + ' paradas. Toca los números para ver cada una.');
     } else {
       mapa.fitBounds(limitesDe(idsPuenteAlto()), { padding: [40, 40] });
       nota(t.nombre + ' todavía no tiene la ruta cargada. Escríbele por WhatsApp para consultar.');
@@ -202,11 +335,110 @@
   }
 
   function verTodo() {
-    limpiarRuta();
+    quitarPunto(true);
+    estado.driver = null;
+    marcarTarjeta(null);
     capaRuta.clearLayers();
-    mapa.fitBounds(limitesDe(idsDeArea(null)), { padding: [40, 40] });
-    nota('Todas las paradas del servicio. Toca un tío o una tía para ver su ruta.');
+    pintarCoberturas('todas');
+    mapa.fitBounds(limitesDe(idsPuenteAlto()), { padding: [40, 40] });
+    nota('Cada área de color es la zona de trabajo de un tío. Toca el mapa donde está tu casa.');
   }
+
+  /* ---------------- búsqueda tocando el mapa ---------------- */
+
+  function analizarPunto(latlng) {
+    estado.punto = { lat: latlng.lat, lng: latlng.lng };
+    estado.driver = null;
+    marcarTarjeta(null);
+    capaRuta.clearLayers();
+
+    estado.coincidencias = equipo.filter(function (t) {
+      var poli = cobertura(t);
+      return poli.length && dentroDe(estado.punto, poli);
+    }).map(function (t) {
+      return { id: t.id, d: distanciaAParada(t, estado.punto) };
+    }).sort(function (a, b) {
+      return a.d - b.d;
+    }).map(function (x) {
+      return x.id;
+    });
+
+    capaPunto.clearLayers();
+    L.marker([latlng.lat, latlng.lng], {
+      icon: L.divIcon({
+        className: 'pin-lienzo',
+        html: '<span class="pin-casa" aria-hidden="true"></span>',
+        iconSize: [30, 30],
+        iconAnchor: [15, 15]
+      }),
+      zIndexOffset: 1000,
+      title: 'Tu ubicación',
+      alt: 'Punto marcado en el mapa'
+    }).addTo(capaPunto);
+
+    pintarCoberturas('punto', estado.coincidencias);
+    pintarResultado();
+    render();
+
+    if (mapa.getZoom() < 14) mapa.setView(latlng, 14);
+  }
+
+  function quitarPunto(silencioso) {
+    if (!estado.punto) return;
+    estado.punto = null;
+    estado.coincidencias = [];
+    capaPunto.clearLayers();
+    $('#resultado-punto').hidden = true;
+    if (!silencioso) {
+      pintarCoberturas(estado.driver ? 'driver' : 'todas', estado.driver ? [estado.driver] : []);
+      render();
+      nota('Toca el mapa donde está tu casa para ver cuántos tíos pasan por ahí.');
+    }
+  }
+
+  function pintarResultado() {
+    var caja = $('#resultado-punto');
+    if (!estado.punto) { caja.hidden = true; return; }
+
+    var n = estado.coincidencias.length;
+    var titulo = $('#resultado-titulo');
+    var detalle = $('#resultado-detalle');
+
+    if (n === 0) {
+      titulo.textContent = 'Ningún tío tiene este punto en su ruta';
+      detalle.textContent = 'Marca otro punto o escríbenos y buscamos una opción para tu dirección.';
+      caja.classList.add('resultado-punto--vacio');
+    } else {
+      titulo.textContent = n === 1 ? '1 tío pasa por este punto' : n + ' tíos pasan por este punto';
+      detalle.textContent = estado.coincidencias.map(function (id) {
+        var t = porId(id);
+        return t.numero + ' ' + t.nombre + ' · ' + textoDistancia(distanciaAParada(t, estado.punto));
+      }).join(' · ');
+      caja.classList.remove('resultado-punto--vacio');
+    }
+
+    caja.hidden = false;
+    nota(n === 0
+      ? 'Ningún área cubre este punto.'
+      : 'Este punto queda dentro de ' + n + (n === 1 ? ' área de trabajo.' : ' áreas de trabajo.'));
+  }
+
+  function usarUbicacion() {
+    if (!navigator.geolocation) {
+      nota('Tu navegador no permite obtener la ubicación. Toca el mapa en tu casa.');
+      return;
+    }
+    nota('Buscando tu ubicación…');
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      var p = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+      mapa.setView(p, 16);
+      analizarPunto(p);
+    }, function () {
+      nota('No pudimos obtener tu ubicación. Toca el mapa donde está tu casa.');
+    }, { enableHighAccuracy: true, timeout: 8000, maximumAge: 60000 });
+  }
+
+  mapa.on('click', function (e) { analizarPunto(e.latlng); });
 
   /* ---------------- tarjetas ---------------- */
 
@@ -245,6 +477,7 @@
     art.innerHTML =
       '<button class="tarjeta__foto" type="button" aria-label="Ver la ficha de ' + esc(t.nombre) + '">' +
         '<img src="' + esc(t.foto) + '" alt="' + esc(t.nombre) + ' junto a su furgón escolar" loading="lazy" width="700" height="525">' +
+        '<span class="tarjeta__numero">' + t.numero + '</span>' +
       '</button>' +
       '<div class="tarjeta__cuerpo">' +
         '<div class="tarjeta__cabecera">' +
@@ -289,6 +522,7 @@
 
     $('#detalle-foto').src = t.foto;
     $('#detalle-foto').alt = t.nombre + ' junto a su furgón escolar';
+    $('#detalle-numero').textContent = t.numero;
     $('#detalle-nombre').textContent = t.nombre;
 
     var paradas = t.paradas.map(function (id) { return lugares[id]; }).filter(Boolean);
@@ -340,11 +574,6 @@
     verRuta(fichaActual.id);
   });
 
-  function areaNombre(id) {
-    for (var i = 0; i < D.areas.length; i++) if (D.areas[i].id === id) return D.areas[i].nombre;
-    return '';
-  }
-
   /* ---------------- filtros ---------------- */
 
   function crearChips() {
@@ -382,7 +611,10 @@
 
   function filtrarArea(area) {
     estado.area = area;
-    limpiarRuta();
+    quitarPunto(true);
+    estado.driver = null;
+    marcarTarjeta(null);
+    capaRuta.clearLayers();
     pintarChips();
 
     if (area) {
@@ -390,9 +622,10 @@
       nota(areaNombre(area) + ': ' + D.lugares.filter(function (l) { return l.area === area; }).length + ' paradas.');
     } else {
       mapa.fitBounds(limitesDe(idsPuenteAlto()), { padding: [40, 40] });
-      nota('Toca un tío o una tía para ver su ruta.');
+      nota('Cada área de color es la zona de trabajo de un tío. Toca el mapa donde está tu casa.');
     }
 
+    pintarCoberturas('todas');
     render();
   }
 
@@ -408,7 +641,9 @@
     });
 
     var contador = $('#contador');
-    if (estado.q) {
+    if (estado.punto) {
+      contador.textContent = lista.length + (lista.length === 1 ? ' alternativa en el punto marcado' : ' alternativas en el punto marcado');
+    } else if (estado.q) {
       contador.textContent = lista.length + (lista.length === 1 ? ' coincidencia' : ' coincidencias') + ' para “' + estado.q + '”';
     } else if (estado.area) {
       contador.textContent = lista.length + ' transportistas en ' + areaNombre(estado.area);
@@ -443,11 +678,9 @@
   /* ---------------- varios ---------------- */
 
   $('#btn-todas').addEventListener('click', verTodo);
-  $('#btn-centrar').addEventListener('click', function () {
-    limpiarRuta();
-    mapa.fitBounds(limitesDe(idsPuenteAlto()), { padding: [40, 40] });
-    nota('Toca un tío o una tía para ver su ruta.');
-  });
+  $('#btn-centrar').addEventListener('click', verTodo);
+  $('#btn-ubicacion').addEventListener('click', usarUbicacion);
+  $('#quitar-punto').addEventListener('click', function () { quitarPunto(false); });
 
   $('#copiar-enlace').addEventListener('click', function () {
     var boton = this;
@@ -473,10 +706,10 @@
   if (cifraParadas) cifraParadas.textContent = D.lugares.length;
 
   var contacto = D.contacto;
-  var enlaceContacto = 'https://wa.me/' + soloDigitos(contacto.whatsapp) +
+  $('#vacio-contacto').href = 'https://wa.me/' + soloDigitos(contacto.whatsapp) +
     '?text=' + encodeURIComponent('Hola, no encontré mi calle en la página de transporte escolar. ¿Me ayudan a ubicar un furgón?');
-  $('#vacio-contacto').href = enlaceContacto;
 
+  pintarCoberturas('todas');
   mapa.fitBounds(limitesDe(idsPuenteAlto()), { padding: [40, 40] });
 
   if (window.QR) {
