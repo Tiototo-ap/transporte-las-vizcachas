@@ -260,10 +260,10 @@
       if (modo === 'todas') {
         L.polygon(poli, {
           color: t.color,
-          weight: 2,
-          opacity: 0.75,
+          weight: 2.5,
+          opacity: 0.85,
           fillColor: t.color,
-          fillOpacity: 0.14,
+          fillOpacity: 0.18,
           interactive: false
         }).addTo(capaCobertura);
         return;
