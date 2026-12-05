@@ -154,11 +154,10 @@ Reemplazar el archivo en `assets/img/tios/` manteniendo el nombre
 
 ## 7. Pendientes
 
-- [ ] Teléfono del Tío Carlos (quedó en "+569").
-- [ ] Rutas de la Tía Anita, Tía Nilsa y Tía Paola.
+- [ ] Rutas de la Tía Anita y la Tía Nilsa.
 - [ ] Confirmar "La Victoria" en el Cajón del Maipo (coordenada aproximada).
 - [ ] Revisar con cada tío que su ruta esté completa.
-- [ ] Publicar y probar el QR impreso con dos teléfonos.
+- [ ] Probar el QR impreso con dos teléfonos.
 
 ---
 
