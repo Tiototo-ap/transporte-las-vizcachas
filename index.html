@@ -70,16 +70,26 @@
   <section class="seccion-mapa contenedor" aria-labelledby="titulo-mapa">
     <div class="mapa-encabezado">
       <div>
-        <h2 id="titulo-mapa">Rutas y paradas</h2>
-        <p class="mapa-nota" id="mapa-nota">Toca un tío o una tía para ver su ruta.</p>
+        <h2 id="titulo-mapa">¿Pasa por tu casa?</h2>
+        <p class="mapa-nota" id="mapa-nota">Toca el mapa donde está tu casa y te mostramos cuántos tíos pasan por ahí. Cada área de color es la zona de trabajo de uno.</p>
       </div>
       <div class="mapa-acciones">
         <button class="boton boton--mini" id="btn-todas" type="button">Ver todas las paradas</button>
+        <button class="boton boton--mini" id="btn-ubicacion" type="button">Usar mi ubicación</button>
         <button class="boton boton--mini" id="btn-centrar" type="button">Centrar mapa</button>
       </div>
     </div>
     <div class="mapa-marco">
-      <div id="mapa" class="mapa" role="application" aria-label="Mapa de zonas de cobertura en Puente Alto"></div>
+      <div id="mapa" class="mapa" role="application" aria-label="Mapa de zonas de trabajo en Puente Alto"></div>
+    </div>
+
+    <div class="resultado-punto" id="resultado-punto" hidden>
+      <span class="resultado-punto__icono" aria-hidden="true">📍</span>
+      <div class="resultado-punto__texto">
+        <p class="resultado-punto__titulo" id="resultado-titulo">—</p>
+        <p class="resultado-punto__detalle" id="resultado-detalle">—</p>
+      </div>
+      <button class="boton boton--mini" type="button" id="quitar-punto">Quitar punto</button>
     </div>
   </section>
 
@@ -99,9 +109,8 @@
     <div class="tarjetas" id="tarjetas"></div>
 
     <div class="vacio" id="vacio" hidden>
-      <h3>No encontramos esa calle</h3>
-      <p>Puede que esté fuera de las zonas cargadas. Escríbenos y te ayudamos a ubicar
-         al transportista que pasa por tu casa.</p>
+      <h3>No encontramos transporte para esa dirección</h3>
+      <p>Marca otro punto en el mapa o escríbenos y buscamos una opción para tu casa.</p>
       <a class="boton" id="vacio-contacto" href="qr.html">Escribir a coordinación</a>
     </div>
   </section>
@@ -176,6 +185,7 @@
   <div class="detalle__interior">
     <div class="detalle__foto"><img id="detalle-foto" alt=""></div>
     <div class="detalle__cabeza">
+      <span class="ficha__num" id="detalle-numero" aria-hidden="true">1</span>
       <div>
         <h2 class="tarjeta__nombre" id="detalle-nombre">—</h2>
         <p class="tarjeta__tipo" id="detalle-resumen">—</p>
