@@ -30,8 +30,9 @@ el computador encendido. Se publican gratis en internet.
 - **Zonas de trabajo.** Cada tío tiene su zona dibujada con su color, como un
   área amplia alrededor de sus paradas. La excepción es el Tío Diego, que
   recorre todo el Cajón del Maipo y se dibuja como un corredor siguiendo la ruta.
-- **Ficha con foto, número, teléfono y ruta completa.** WhatsApp directo con
-  mensaje ya escrito, y el número visible para llamar.
+- **Ficha con foto, número, teléfono, patente y ruta completa.** La patente se
+  puede copiar y tiene enlaces directos al registro del MTT y a Fiscalización.
+  Además, WhatsApp directo con mensaje ya escrito y el número visible para llamar.
 - **Afiche con QR** para el portón del colegio o el grupo de WhatsApp.
 
 Cubre cuatro comunas: Puente Alto, La Florida, San José de Maipo y La Pintana.
@@ -130,11 +131,14 @@ Las paradas están en `lugares`:
   color: "#0D69B0",
   telefono: "+56 9 7516 5510",
   whatsapp: "56975165510",
+  patente: "VFYY13",
   paradas: ["ciudaddeleste", "diegoportales", "mexico", "sancarlos", "plazaviva", "troncallastorres"]
 }
 ```
 
 - `numero`: el orden en que aparece (1 al 12).
+- `patente`: 4 letras y 2 números, sin puntos ni espacios (ej. `KHLB39`).
+  Si queda vacía, la ficha muestra "Por confirmar".
 - `paradas`: en orden, los ids de la lista de `lugares`.
 - El **corredor de color** se calcula solo: una franja de 450 m a cada lado
   de la línea que une sus paradas, en el orden de la lista.
@@ -163,6 +167,7 @@ Reemplazar el archivo en `assets/img/tios/` manteniendo el nombre
 
 ## 7. Pendientes
 
+- [ ] Patente del Tío Mario y del Tío Diego.
 - [ ] Confirmar "Av. El Cerro" (ruta de la Tía Anita): no lo encontramos en el mapa.
 - [ ] Confirmar "La Victoria" en el Cajón del Maipo (coordenada aproximada).
 - [ ] Revisar con cada tío que su ruta esté completa.

@@ -12,7 +12,7 @@
 <meta property="og:locale" content="es_CL">
 <link rel="icon" href="assets/img/favicon.png" type="image/png">
 <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="assets/css/estilos.css?v=7">
+<link rel="stylesheet" href="assets/css/estilos.css?v=8">
 </head>
 <body>
 <a class="saltar" href="#lista">Saltar a la lista de transportistas</a>
@@ -48,7 +48,6 @@
 
       <div class="cifras" aria-hidden="true">
         <div class="cifra"><strong>12</strong><span>transportistas</span></div>
-        <div class="cifra"><strong id="cifra-paradas">39</strong><span>paradas</span></div>
         <div class="cifra"><strong>4</strong><span>comunas</span></div>
       </div>
 
@@ -129,7 +128,7 @@
         </div>
         <div class="check">
           <span class="check__num">2</span>
-          <p><strong>Licencia A1 o A3.</strong> El conductor debe tener licencia profesional vigente.</p>
+          <p><strong>Licencia A3.</strong> El conductor debe tener licencia profesional A3 vigente.</p>
         </div>
         <div class="check">
           <span class="check__num">3</span>
@@ -137,7 +136,7 @@
         </div>
         <div class="check">
           <span class="check__num">4</span>
-          <p><strong>Capacidad real.</strong> Los asientos no se negocian; con pre-básica va un adulto acompañante.</p>
+          <p><strong>Capacidad real.</strong> Los asientos no se negocian; con pre-básica va un adulto acompañante sobre 5 niños.</p>
         </div>
         <div class="check">
           <span class="check__num">5</span>
@@ -196,6 +195,20 @@
     </div>
     <div class="detalle__cuerpo">
       <div class="detalle__contacto" id="detalle-telefono"></div>
+
+      <div class="placa" id="detalle-placa">
+        <div class="placa__caja">
+          <p class="placa__rotulo">Patente del furgón</p>
+          <p class="placa__valor" id="placa-valor">—</p>
+        </div>
+        <div class="placa__acciones">
+          <button class="boton boton--mini" type="button" id="copiar-patente">Copiar patente</button>
+          <a class="boton boton--mini" href="https://apps.mtt.cl/consultaweb/" target="_blank" rel="noopener">Revisar en el MTT</a>
+          <a class="boton boton--mini" href="https://rrvv.fiscalizacion.cl/MTTVIAS_INFRACCIONES/" target="_blank" rel="noopener">Ver infracciones</a>
+        </div>
+        <p class="placa__nota" id="placa-nota"></p>
+      </div>
+
       <h3>Paradas de la ruta</h3>
       <ol class="paradas" id="detalle-paradas"></ol>
       <p class="detalle__nota" id="detalle-sinruta" hidden>
@@ -210,9 +223,9 @@
 </dialog>
 
 <script src="assets/vendor/leaflet/leaflet.js"></script>
-<script src="datos/datos.js?v=7"></script>
-<script src="assets/js/qrcode.js?v=7"></script>
-<script src="assets/js/qr.js?v=7"></script>
-<script src="assets/js/app.js?v=7"></script>
+<script src="datos/datos.js?v=8"></script>
+<script src="assets/js/qrcode.js?v=8"></script>
+<script src="assets/js/qr.js?v=8"></script>
+<script src="assets/js/app.js?v=8"></script>
 </body>
 </html>

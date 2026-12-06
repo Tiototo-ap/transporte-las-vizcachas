@@ -45,6 +45,16 @@
 
   function soloDigitos(v) { return String(v || '').replace(/\D/g, ''); }
 
+  function patenteLimpia(p) {
+    return String(p || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  }
+
+  function patenteVisible(p) {
+    var l = patenteLimpia(p);
+    if (l.length !== 6) return l;
+    return l.slice(0, 2) + '·' + l.slice(2, 4) + '·' + l.slice(4);
+  }
+
   function enlaceWhatsApp(t) {
     var texto = 'Hola ' + t.nombre + ', vi la página de transporte escolar del CEC Las Vizcachas y quiero consultar por un cupo.';
     return 'https://wa.me/' + soloDigitos(t.whatsapp) + '?text=' + encodeURIComponent(texto);
@@ -662,6 +672,20 @@
 
     $('#detalle-telefono').innerHTML = bloqueTelefono(t);
 
+    var placa = patenteLimpia(t.patente);
+    var cajaPlaca = $('#detalle-placa');
+    if (placa) {
+      $('#placa-valor').textContent = patenteVisible(placa);
+      cajaPlaca.classList.remove('placa--pendiente');
+      $('#copiar-patente').hidden = false;
+      $('#placa-nota').textContent = 'Copia la patente y pégala en el MTT o en Fiscalización para revisarla.';
+    } else {
+      $('#placa-valor').textContent = 'Por confirmar';
+      cajaPlaca.classList.add('placa--pendiente');
+      $('#copiar-patente').hidden = true;
+      $('#placa-nota').textContent = 'Estamos confirmando esta patente.';
+    }
+
     if (paradas.length) {
       $('#detalle-paradas').innerHTML = paradas.map(function (l, i) {
         return '<li class="parada"><span class="parada__num" style="--c:' + t.color + '">' + (i + 1) + '</span>' +
@@ -702,6 +726,22 @@
     if (!fichaActual) return;
     cerrarFicha();
     verRuta(fichaActual.id);
+  });
+
+  $('#copiar-patente').addEventListener('click', function () {
+    if (!fichaActual) return;
+    var texto = patenteLimpia(fichaActual.patente);
+    if (!texto) return;
+    var boton = this;
+    var listo = function () {
+      boton.textContent = '¡Copiada!';
+      setTimeout(function () { boton.textContent = 'Copiar patente'; }, 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(texto).then(listo, function () { window.prompt('Copia la patente:', texto); });
+    } else {
+      window.prompt('Copia la patente:', texto);
+    }
   });
 
   /* ---------------- render ---------------- */
@@ -759,8 +799,6 @@
   render();
 
   $('#pie-actualizado').textContent = D.actualizado;
-  var cifraParadas = $('#cifra-paradas');
-  if (cifraParadas) cifraParadas.textContent = D.lugares.length;
 
   var contacto = D.contacto;
   $('#vacio-contacto').href = 'https://wa.me/' + soloDigitos(contacto.whatsapp) +

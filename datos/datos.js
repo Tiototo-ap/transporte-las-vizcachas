@@ -118,6 +118,7 @@ window.DATOS = {
       color: "#0D69B0",
       telefono: "+56 9 7516 5510",
       whatsapp: "56975165510",
+      patente: "VFYY13",
       paradas: ["ciudaddeleste", "diegoportales", "mexico", "sancarlos", "plazaviva", "troncallastorres"]
     },
     {
@@ -128,6 +129,7 @@ window.DATOS = {
       color: "#E8A400",
       telefono: "+56 9 7671 0899",
       whatsapp: "56976710899",
+      patente: "KHLB39",
       paradas: ["lasvertientes", "laobra", "haciendaelpenon"]
     },
     {
@@ -138,6 +140,7 @@ window.DATOS = {
       color: "#E23D47",
       telefono: "+56 9 5220 4174",
       whatsapp: "56952204174",
+      patente: "",
       paradas: ["germanebbinghaus", "lomasdeeyzaguirre", "brisasdelmaipo", "casasviejas", "losnaranjos"]
     },
     {
@@ -148,6 +151,7 @@ window.DATOS = {
       color: "#C2185B",
       telefono: "+56 9 5728 3133",
       whatsapp: "56957283133",
+      patente: "GXJW51",
       paradas: ["sanjosedelaestrella", "mexico", "lostoros", "troncallastorres"]
     },
     {
@@ -159,6 +163,7 @@ window.DATOS = {
       zona: "corredor",
       telefono: "+56 9 7137 4894",
       whatsapp: "56971374894",
+      patente: "",
       paradas: ["sjmaipo", "lagunillas", "lavictoria", "guayacan", "elmanzano", "elcanelo", "lasvertientes", "laobra", "lasvizcachas"]
     },
     {
@@ -169,6 +174,7 @@ window.DATOS = {
       color: "#E06A2B",
       telefono: "+56 9 8792 7682",
       whatsapp: "56987927682",
+      patente: "CJKK32",
       paradas: ["parquesancarlos", "mexico", "lostoros", "elpenon", "lasnieves", "plazaviva", "pasoalto"]
     },
     {
@@ -179,6 +185,7 @@ window.DATOS = {
       color: "#2E9E5B",
       telefono: "+56 9 5023 3361",
       whatsapp: "56950233361",
+      patente: "LWFS52",
       paradas: ["primavera", "brisasdelmaipo", "lomasdelmaipo", "casasviejas", "jardinesdevizcachas"]
     },
     {
@@ -189,6 +196,7 @@ window.DATOS = {
       color: "#17879B",
       telefono: "+56 9 5666 2827",
       whatsapp: "56956662827",
+      patente: "LFBK43",
       paradas: ["ciudaddelsol", "lasnieves", "sancarlos", "parquesanfrancisco", "plazaviva", "troncalsanfrancisco", "troncallastorres"]
     },
     {
@@ -199,6 +207,7 @@ window.DATOS = {
       color: "#4C63B6",
       telefono: "+56 9 8809 5659",
       whatsapp: "56988095659",
+      patente: "HBPB33",
       paradas: ["ciudaddelsol", "elpenon", "ramonvenegas", "plazaviva", "troncallastorres", "haciendaelpenon"]
     },
     {
@@ -209,6 +218,7 @@ window.DATOS = {
       color: "#8D6E63",
       telefono: "+56 9 8614 3500",
       whatsapp: "56986143500",
+      patente: "KZTV78",
       paradas: ["brisasdelmaipo", "lomasdeeyzaguirre", "troncallastorres", "oviedo", "casasviejas", "sancarlos"]
     },
     {
@@ -219,6 +229,7 @@ window.DATOS = {
       color: "#00897B",
       telefono: "+56 9 3541 4708",
       whatsapp: "56935414708",
+      patente: "CYRY44",
       paradas: ["plazaviva", "troncalsanfrancisco", "haciendaconquistadores", "elpenon", "mexicopalomo", "tobalaba"]
     },
     {
@@ -229,6 +240,7 @@ window.DATOS = {
       color: "#546E7A",
       telefono: "+56 9 6237 4832",
       whatsapp: "56962374832",
+      patente: "FFWP32",
       paradas: ["brisasdelmaipo", "lomasdeeyzaguirre", "pasoalto", "sancarlos", "plazaviva", "troncalsanfrancisco", "haciendaconquistadores", "jardinesdevizcachas"]
     }
   ]
