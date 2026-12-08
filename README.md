@@ -167,7 +167,6 @@ Reemplazar el archivo en `assets/img/tios/` manteniendo el nombre
 
 ## 7. Pendientes
 
-- [ ] Patente del Tío Mario y del Tío Diego.
 - [ ] Confirmar "Av. El Cerro" (ruta de la Tía Anita): no lo encontramos en el mapa.
 - [ ] Confirmar "La Victoria" en el Cajón del Maipo (coordenada aproximada).
 - [ ] Revisar con cada tío que su ruta esté completa.

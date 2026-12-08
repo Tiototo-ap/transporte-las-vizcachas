@@ -1198,3 +1198,13 @@ dialog.detalle::backdrop {
   letter-spacing: 0;
   color: var(--tinta-suave);
 }
+
+.vacio__acciones {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+.vacio__acciones .boton { margin-top: 0; }

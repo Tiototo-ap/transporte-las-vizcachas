@@ -444,8 +444,8 @@
 
     if (n === 0) {
       mostrarPanel(
-        'Ningún tío tiene esta dirección en su recorrido',
-        'Prueba marcando otro punto o escríbenos y buscamos una opción.',
+        'No encontramos un tío para esta dirección',
+        'Escríbele igual a uno de ellos: conocen los recorridos y pueden orientarte para encontrar la mejor opción.',
         dir,
         'vacio'
       );
@@ -775,6 +775,11 @@
 
   $('#btn-todas').addEventListener('click', verTodo);
   $('#quitar-punto').addEventListener('click', function () {
+    input.value = '';
+    ultima = '';
+    quitarPunto(false);
+  });
+  $('#vacio-ver-todos').addEventListener('click', function () {
     input.value = '';
     ultima = '';
     quitarPunto(false);

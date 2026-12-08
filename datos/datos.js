@@ -140,7 +140,7 @@ window.DATOS = {
       color: "#E23D47",
       telefono: "+56 9 5220 4174",
       whatsapp: "56952204174",
-      patente: "",
+      patente: "HJJX12",
       paradas: ["germanebbinghaus", "lomasdeeyzaguirre", "brisasdelmaipo", "casasviejas", "losnaranjos"]
     },
     {
@@ -163,7 +163,7 @@ window.DATOS = {
       zona: "corredor",
       telefono: "+56 9 7137 4894",
       whatsapp: "56971374894",
-      patente: "",
+      patente: "KWHW10",
       paradas: ["sjmaipo", "lagunillas", "lavictoria", "guayacan", "elmanzano", "elcanelo", "lasvertientes", "laobra", "lasvizcachas"]
     },
     {
@@ -196,7 +196,7 @@ window.DATOS = {
       color: "#17879B",
       telefono: "+56 9 5666 2827",
       whatsapp: "56956662827",
-      patente: "LFBK43",
+      patente: "LFKB43",
       paradas: ["ciudaddelsol", "lasnieves", "sancarlos", "parquesanfrancisco", "plazaviva", "troncalsanfrancisco", "troncallastorres"]
     },
     {

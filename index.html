@@ -12,7 +12,7 @@
 <meta property="og:locale" content="es_CL">
 <link rel="icon" href="assets/img/favicon.png" type="image/png">
 <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="assets/css/estilos.css?v=8">
+<link rel="stylesheet" href="assets/css/estilos.css?v=9">
 </head>
 <body>
 <a class="saltar" href="#lista">Saltar a la lista de transportistas</a>
@@ -107,9 +107,13 @@
     <div class="tarjetas" id="tarjetas"></div>
 
     <div class="vacio" id="vacio" hidden>
-      <h3>No encontramos transporte para esa dirección</h3>
-      <p>Marca otro punto en el mapa o escríbenos y buscamos una opción para tu casa.</p>
-      <a class="boton" id="vacio-contacto" href="qr.html">Escribir a coordinación</a>
+      <h3>No encontramos un tío para esta dirección</h3>
+      <p>Escríbele igual a uno de ellos: conocen los recorridos y pueden orientarte
+         para encontrar la mejor opción para tu casa.</p>
+      <div class="vacio__acciones">
+        <button class="boton boton--fantasma" type="button" id="vacio-ver-todos">Ver todos los tíos</button>
+        <a class="boton" id="vacio-contacto" href="qr.html">Escribir a coordinación</a>
+      </div>
     </div>
   </section>
 
@@ -223,9 +227,9 @@
 </dialog>
 
 <script src="assets/vendor/leaflet/leaflet.js"></script>
-<script src="datos/datos.js?v=8"></script>
-<script src="assets/js/qrcode.js?v=8"></script>
-<script src="assets/js/qr.js?v=8"></script>
-<script src="assets/js/app.js?v=8"></script>
+<script src="datos/datos.js?v=9"></script>
+<script src="assets/js/qrcode.js?v=9"></script>
+<script src="assets/js/qr.js?v=9"></script>
+<script src="assets/js/app.js?v=9"></script>
 </body>
 </html>
