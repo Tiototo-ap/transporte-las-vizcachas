@@ -204,6 +204,42 @@
     return Math.max(6, (2 * RADIO_CORREDOR) / mpp);
   }
 
+
+  /* ---------------- buscador local (funciona sin internet) ---------------- */
+
+  function norm(t) {
+    return String(t || '')
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .replace(/\bavenida\b/g, 'av')
+      .replace(/[^a-z0-9\s]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function palabras(t) {
+    return norm(t).split(' ').filter(function (p) { return p && !/^\d+$/.test(p); });
+  }
+
+  var INDICE = D.lugares.map(function (l) {
+    var clave = norm(l.nombre);
+    return { nombre: l.nombre, lat: l.lat, lng: l.lng, clave: clave, tokens: clave.split(' ') };
+  });
+
+  function buscarLocal(texto) {
+    var qt = palabras(texto);
+    if (!qt.length) return null;
+    var mejor = null;
+    var puntaje = 0;
+    INDICE.forEach(function (l) {
+      var todos = qt.every(function (p) { return l.tokens.indexOf(p) !== -1; });
+      if (!todos) return;
+      var p = qt.length * 1000 - (l.tokens.length - qt.length) * 50 + l.clave.length;
+      if (p > puntaje) { puntaje = p; mejor = l; }
+    });
+    return mejor;
+  }
+
   /* ---------------- mapa ---------------- */
 
   var mapa = L.map('mapa', {
@@ -475,30 +511,35 @@
 
   var input = $('#busqueda');
   var temporizador = null;
-  var control = null;
   var ultima = '';
+  var turnoBusqueda = 0;
+  var peticionActual = null;
 
-  function buscarDireccion(texto) {
-    texto = (texto || '').trim();
-    if (texto.length < 4) return;
-    if (texto === ultima && estado.punto) return;
-    ultima = texto;
+  /* Pide una URL con tiempo máximo; devuelve null si falla o se demora. */
+  function consultar(url, ms) {
+    if (peticionActual) { try { peticionActual.abort(); } catch (e) {} }
 
-    if (control) control.abort();
-    control = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    peticionActual = ctrl;
 
-    mostrarPanel('Buscando “' + texto + '”…', 'Un momento.', '', 'buscando');
+    var reloj = setTimeout(function () {
+      if (ctrl) { try { ctrl.abort(); } catch (e) {} }
+    }, ms);
 
-    var url = 'https://photon.komoot.io/api/?q=' + encodeURIComponent(texto) +
-      '&limit=1&lang=default&lat=-33.60&lon=-70.56';
-
-    fetch(url, control ? { signal: control.signal } : undefined)
-      .then(function (r) { return r.json(); })
-      .then(function (json) { aplicarPhoton(json, texto); })
-      .catch(function (e) {
-        if (e && e.name === 'AbortError') return;
-        buscarNominatim(texto);
+    return fetch(url, ctrl ? { signal: ctrl.signal } : undefined)
+      .then(function (r) {
+        clearTimeout(reloj);
+        if (!r.ok) return null;
+        return r.json();
+      })
+      .catch(function () {
+        clearTimeout(reloj);
+        return null;
       });
+  }
+
+  function acortarDireccion(dir) {
+    return String(dir || '').split(',').slice(0, 3).join(', ').trim();
   }
 
   function nombreDe(f) {
@@ -511,34 +552,104 @@
     return partes.join(', ');
   }
 
-  function aplicarPhoton(json, texto) {
-    var f = json && json.features && json.features[0];
-    if (!f) { buscarNominatim(texto); return; }
-    var c = f.geometry.coordinates;
-    irAPunto({ lat: c[1], lng: c[0] }, nombreDe(f) || texto);
-  }
+  function buscarDireccion(texto) {
+    texto = (texto || '').trim();
+    if (texto.length < 4) return;
+    if (texto === ultima && estado.punto) return;
+    ultima = texto;
 
-  function buscarNominatim(texto) {
-    var url = 'https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=cl&q=' +
-      encodeURIComponent(texto);
+    /* 1. Sectores y calles del servicio: instantáneo y sin internet. */
+    var local = buscarLocal(texto);
+    if (local) {
+      irAPunto({ lat: local.lat, lng: local.lng }, local.nombre);
+      return;
+    }
 
-    fetch(url, { headers: { 'Accept-Language': 'es' } })
-      .then(function (r) { return r.json(); })
+    var turno = ++turnoBusqueda;
+    mostrarPanel('Buscando “' + texto + '”…', 'Puede demorar unos segundos.', '', 'buscando');
+
+    var q = encodeURIComponent(texto);
+    var huboRespuesta = false;
+
+    /* 2. Nominatim (rápido). 3. Photon, solo si no hubo resultado. */
+    consultar('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=cl&q=' + q, 6000)
       .then(function (lista) {
-        if (!lista || !lista.length) { sinDireccion(texto); return; }
-        var d = lista[0];
-        irAPunto(
-          { lat: parseFloat(d.lat), lng: parseFloat(d.lon) },
-          String(d.display_name || '').split(',').slice(0, 3).join(', ')
-        );
+        if (turno !== turnoBusqueda) return 'cancelado';
+        if (lista !== null) huboRespuesta = true;
+        if (lista && lista.length) {
+          irAPunto(
+            { lat: parseFloat(lista[0].lat), lng: parseFloat(lista[0].lon) },
+            acortarDireccion(lista[0].display_name)
+          );
+          return 'listo';
+        }
+        return consultar(
+          'https://photon.komoot.io/api/?q=' + q + '&limit=1&lang=default&bbox=-70.72,-33.72,-70.28,-33.50',
+          15000
+        ).then(function (res) {
+          if (turno !== turnoBusqueda) return 'cancelado';
+          if (res !== null) huboRespuesta = true;
+          if (res && res.features && res.features[0]) {
+            var f = res.features[0];
+            irAPunto({ lat: f.geometry.coordinates[1], lng: f.geometry.coordinates[0] }, nombreDe(f) || texto);
+            return 'listo';
+          }
+          return huboRespuesta ? 'sindireccion' : 'sinconexion';
+        });
       })
-      .catch(function () { sinDireccion(texto); });
+      .then(function (fin) {
+        if (turno !== turnoBusqueda) return;
+        if (fin === 'sindireccion') sinDireccion(texto);
+        else if (fin === 'sinconexion') sinConexion(texto);
+      })
+      .catch(function () {
+        if (turno !== turnoBusqueda) return;
+        sinConexion(texto);
+      });
   }
 
   function irAPunto(p, etiqueta) {
+    var cerca = Infinity;
+    D.lugares.forEach(function (l) {
+      var d = distanciaM(p, { lat: l.lat, lng: l.lng });
+      if (d < cerca) cerca = d;
+    });
+
+    if (cerca > 4000) {
+      mostrarPanel(
+        'Esa dirección queda fuera de la zona',
+        'El servicio cubre Puente Alto, La Florida, San José de Maipo y La Pintana.',
+        etiqueta,
+        'vacio'
+      );
+      nota('La dirección está fuera de la zona de cobertura.');
+      limpiarBusqueda();
+      return;
+    }
+
     mapa.setView([p.lat, p.lng], 15);
     analizarPunto(p, etiqueta);
     irAlMapa();
+  }
+
+  function limpiarBusqueda() {
+    estado.punto = null;
+    estado.coincidencias = [];
+    estado.etiqueta = '';
+    capaPunto.clearLayers();
+    pintarCoberturas('todas');
+    render();
+  }
+
+  function sinConexion(texto) {
+    mostrarPanel(
+      'No pudimos buscar la dirección',
+      'Revisa tu conexión a internet o toca el mapa donde está tu casa.',
+      texto,
+      'vacio'
+    );
+    nota('No pudimos conectar con el buscador. Toca el mapa o escribe el nombre del sector.');
+    limpiarBusqueda();
   }
 
   function sinDireccion(texto) {
@@ -549,12 +660,7 @@
       'vacio'
     );
     nota('No encontramos la dirección. Toca el mapa o prueba con otro nombre.');
-    estado.punto = null;
-    estado.coincidencias = [];
-    estado.etiqueta = '';
-    capaPunto.clearLayers();
-    pintarCoberturas('todas');
-    render();
+    limpiarBusqueda();
   }
 
   input.addEventListener('input', function () {
